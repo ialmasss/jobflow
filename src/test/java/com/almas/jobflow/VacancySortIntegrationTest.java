@@ -15,6 +15,7 @@ import org.testcontainers.junit.jupiter.Testcontainers;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
 import java.time.Instant;
+import java.util.List;
 
 import static org.hamcrest.Matchers.contains;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
@@ -63,6 +64,31 @@ class VacancySortIntegrationTest {
     void defaultSortByDatePutsVacanciesWithoutDateLast() throws Exception {
         mockMvc.perform(get("/api/vacancies"))
                 .andExpect(jsonPath("$.content[*].title", contains("no-salary", "small", "medium", "big")));
+    }
+
+    @Test
+    void equalValuesAreOrderedByIdSoPagesAreStable() throws Exception {
+        // У двух вакансий без зарплаты порядок задаёт id (новее — выше).
+        save("no-salary-2", null, null);
+        mockMvc.perform(get("/api/vacancies").param("sort", "salaryFrom,desc"))
+                .andExpect(jsonPath("$.content[*].title",
+                        contains("big", "medium", "small", "no-salary-2", "no-salary")));
+    }
+
+    @Test
+    void sortingByFieldsOutsideTheContractIsRejected() throws Exception {
+        for (String property : List.of("lastSeenAt", "externalId", "description", "id", "salaryTo")) {
+            mockMvc.perform(get("/api/vacancies").param("sort", property + ",desc"))
+                    .andExpect(status().isBadRequest())
+                    .andExpect(jsonPath("$.error").value("Unknown sort property '" + property + "'"));
+        }
+    }
+
+    @Test
+    void contractFieldsCanBeSortedInBothDirections() throws Exception {
+        mockMvc.perform(get("/api/vacancies").param("sort", "publishedAt,asc"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.content[*].title", contains("medium", "small", "no-salary", "big")));
     }
 
     private void save(String title, Integer salaryFrom, Instant publishedAt) {

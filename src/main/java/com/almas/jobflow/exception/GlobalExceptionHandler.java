@@ -68,6 +68,13 @@ public class GlobalExceptionHandler {
         return Map.of("error", "Invalid value for parameter '" + ex.getName() + "'");
     }
 
+    /** Сортировка по полю, которое не разрешено договором API (вакансии: только publishedAt, salaryFrom). */
+    @ExceptionHandler(UnknownSortPropertyException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, String> handleNotAllowedSort(UnknownSortPropertyException ex) {
+        return Map.of("error", ex.getMessage());
+    }
+
     /** Сортировка по несуществующему полю, например ?sort=abc */
     @ExceptionHandler(PropertyReferenceException.class)
     @ResponseStatus(HttpStatus.BAD_REQUEST)
