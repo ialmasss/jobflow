@@ -2,6 +2,7 @@ package com.almas.jobflow.exception;
 
 import org.springframework.data.core.PropertyReferenceException;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.converter.HttpMessageNotReadableException;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.ResponseStatus;
@@ -24,6 +25,25 @@ public class GlobalExceptionHandler {
     @ResponseStatus(HttpStatus.CONFLICT)
     public Map<String, String> handleEmailExists(EmailAlreadyExistsException ex) {
         return Map.of("error", ex.getMessage());
+    }
+
+    @ExceptionHandler(ConflictException.class)
+    @ResponseStatus(HttpStatus.CONFLICT)
+    public Map<String, String> handleConflict(ConflictException ex) {
+        return Map.of("error", ex.getMessage());
+    }
+
+    @ExceptionHandler(FieldValidationException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, String> handleFieldValidation(FieldValidationException ex) {
+        return ex.getErrors();
+    }
+
+    /** Тело запроса не читается: битый JSON, неизвестное значение enum, дата не в том формате. */
+    @ExceptionHandler(HttpMessageNotReadableException.class)
+    @ResponseStatus(HttpStatus.BAD_REQUEST)
+    public Map<String, String> handleUnreadableBody(HttpMessageNotReadableException ex) {
+        return Map.of("error", "Invalid request body");
     }
 
     @ExceptionHandler(InvalidCredentialsException.class)

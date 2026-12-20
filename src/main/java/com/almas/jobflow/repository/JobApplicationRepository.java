@@ -27,4 +27,6 @@ public interface JobApplicationRepository extends JpaRepository<JobApplication, 
     Page<JobApplication> findByOwnerEmailAndStatus(String email, ApplicationStatus status, Pageable pageable);
 
     Optional<JobApplication> findByIdAndOwnerEmail(Long id, String email);
+
+    boolean existsByOwnerEmailAndVacancyId(String email, Long vacancyId);
 }
