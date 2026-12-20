@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:17
+    container_name: jobflow-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: jobflow
+      POSTGRES_USER: jobflow
+      POSTGRES_PASSWORD: change-me
+    ports:
+      - "5433:5432"
+    volumes:
+      - jobflow-data:/var/lib/postgresql/data
+
+volumes:
+  jobflow-data:
