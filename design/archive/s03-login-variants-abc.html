@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>S03 Вход — mobile, 3 варианта</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ===== Токены (предложение для 00 Design system) ===== */
+  :root{
+    --accent:#0369A1;        /* кнопки и ссылки: контраст с белым 5.9:1 */
+    --accent-soft:#E0F2FE;
+    --text:#0F172A; --muted:#64748B; --border:#CBD5E1; --line:#E2E8F0;
+    --bg:#FFFFFF; --bg-soft:#F5F6F8;
+    --error:#DC2626; --error-soft:#FEF2F2;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:#E9EBEF;padding:40px}
+  .page-title{font-size:28px;font-weight:700;margin-bottom:4px}
+  .page-sub{color:var(--muted);margin-bottom:40px}
+  .variant{margin-bottom:64px}
+  .variant h2{font-size:22px;margin-bottom:4px}
+  .variant p.desc{color:#475569;max-width:860px;margin-bottom:20px;line-height:1.5}
+  .row{display:flex;gap:40px;align-items:flex-start}
+  .cap{font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:500}
+
+  /* ===== Телефон 390×844 ===== */
+  .phone{width:390px;height:844px;background:var(--bg);border-radius:28px;overflow:hidden;
+         box-shadow:0 1px 3px rgba(0,0,0,.08),0 12px 32px rgba(15,23,42,.10);
+         display:flex;flex-direction:column;position:relative}
+  .status{height:47px;flex:none;display:flex;align-items:center;justify-content:space-between;
+          padding:0 28px;font-size:15px;font-weight:600}
+  .status .dots{display:flex;gap:5px}
+  .status .dots i{width:17px;height:11px;border-radius:3px;background:var(--text);display:block;opacity:.85}
+  .home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--text)}
+
+  svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  svg.s{width:20px;height:20px}
+  svg.xs{width:16px;height:16px}
+
+  .topbar{height:56px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+  .iconbtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center;border-radius:10px;color:var(--text)}
+  .lang{height:44px;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:14px;font-weight:600;color:#334155}
+
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:20px;letter-spacing:-.3px}
+  .logo .mark{width:28px;height:28px;border-radius:8px;background:var(--accent);color:#fff;
+              display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700}
+
+  .field{margin-bottom:16px}
+  .label{font-size:14px;font-weight:500;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+  .input{height:48px;border:1px solid var(--border);border-radius:10px;padding:0 14px;display:flex;align-items:center;
+         gap:10px;font-size:16px;background:#fff}
+  .input .ph{color:#94A3B8}
+  .input .val{flex:1}
+  .input.focus{border:2px solid var(--accent);padding:0 13px}
+  .input.err{border:2px solid var(--error);padding:0 13px}
+  .input .muted{color:var(--muted)}
+  .link{color:var(--accent);font-weight:500;font-size:14px}
+  .btn{height:48px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;
+       display:flex;align-items:center;justify-content:center;width:100%}
+  .btn-outline{height:48px;border-radius:10px;border:1px solid var(--border);color:var(--text);font-weight:600;font-size:16px;
+       display:flex;align-items:center;justify-content:center;width:100%;background:#fff}
+  .center{text-align:center}
+  .note{font-size:13px;color:var(--muted)}
+  .p2{font-size:10px;font-weight:700;color:#B45309;background:#FEF3C7;border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:middle}
+
+  /* ===== A ===== */
+  .A .content{padding:8px 16px 0;flex:1;display:flex;flex-direction:column}
+  .A h1{font-size:28px;font-weight:700;margin:28px 0 8px}
+  .A .lead{color:var(--muted);font-size:15px;line-height:1.45;margin-bottom:28px}
+  .A .alert{display:flex;gap:10px;align-items:flex-start;background:var(--error-soft);border:1px solid #FECACA;color:#991B1B;
+            border-radius:10px;padding:12px;font-size:14px;line-height:1.4;margin-bottom:20px}
+  .A .bottom{margin-top:auto;padding:20px 0 42px;border-top:1px solid var(--line);font-size:15px}
+
+  /* ===== B ===== */
+  .B{background:var(--bg-soft)}
+  .B .hero{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px 24px}
+  .B .tag{color:var(--muted);font-size:14px}
+  .B .card{margin:0 16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 20px}
+  .B h1{font-size:22px;font-weight:700;margin-bottom:20px}
+  .B .ferr{color:var(--error);font-size:13px;margin-top:6px;display:flex;gap:6px;align-items:center}
+  .B .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:20px 0}
+  .B .or::before,.B .or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .B .guest{margin-top:auto;padding-bottom:42px;font-size:15px}
+
+  /* ===== C ===== */
+  .C .content{padding:4px 16px 0;flex:1;display:flex;flex-direction:column}
+  .C .ctx{display:flex;gap:12px;align-items:center;background:var(--accent-soft);border-radius:12px;padding:12px;margin-bottom:20px}
+  .C .ctx .ic{width:40px;height:40px;border-radius:10px;background:#fff;color:var(--accent);display:flex;align-items:center;justify-content:center;flex:none}
+  .C .ctx .t{font-size:14px;line-height:1.4;color:#0C4A6E}
+  .C .seg{display:flex;background:#F1F5F9;border-radius:12px;padding:4px;margin-bottom:24px}
+  .C .seg div{flex:1;height:40px;display:flex;align-items:center;justify-content:center;border-radius:9px;font-weight:600;font-size:15px;color:var(--muted)}
+  .C .seg .on{background:#fff;color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .C .forgot{align-self:flex-start;height:44px;display:flex;align-items:center}
+  .C .foot{margin-top:auto;padding:12px 0 42px}
+  .C .errbar{display:flex;gap:8px;align-items:center;color:var(--error);font-size:14px;font-weight:500;margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<!-- Иконки Lucide -->
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+  <symbol id="lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></symbol>
+</svg>
+
+<div class="page-title">S03 Вход — mobile (390 × 844)</div>
+<div class="page-sub">3 варианта на выбор. У каждого — обычное состояние и ошибка «Неверный email или пароль». Метка <span class="p2">P2</span> — функция второго этапа (пункт рисуем, но в MVP можно скрыть).</div>
+
+<!-- ================= ВАРИАНТ A ================= -->
+<section class="variant">
+  <h2>Вариант A — «Строгий»</h2>
+  <p class="desc">Белый экран, всё в один столбец: логотип, крупный заголовок, поля с подписями сверху, одна синяя кнопка. Ссылка на регистрацию прижата к низу. Подзаголовок объясняет, зачем входить (вход вызван действием «В избранное», flow F1). Ошибка — плашка над полями. Ближе всего к hh: максимально просто.</p>
+  <div class="row">
+    <div>
+      <div class="cap">A1 · Обычное (фокус на email)</div>
+      <div class="phone A">
+        <div class="status"><span>9:41</span><span class="dots"><i></i><i></i></span></div>
+        <div class="topbar">
+          <div class="iconbtn"><svg class="i"><use href="#arrow-left"/></svg></div>
+          <div class="lang"><svg class="i s"><use href="#globe"/></svg>RU</div>
+        </div>
+        <div class="content">
+          <div class="logo"><div class="mark">J</div>jobflow</div>
+          <h1>Вход</h1>
+          <div class="lead">Войдите, чтобы сохранить вакансию в избранное и вести трекер откликов.</div>
+          <div class="field">
+            <div class="label">Email</div>
+            <div class="input focus"><span class="val">aidana@mail.kz</span></div>
+          </div>
+          <div class="field">
+            <div class="label">Пароль <span class="link">Забыли пароль?<span class="p2">P2</span></span></div>
+            <div class="input"><span class="ph val">Минимум 8 символов</span><svg class="i s muted"><use href="#eye"/></svg></div>
+          </div>
+          <div style="height:8px"></div>
+          <div class="btn">Войти</div>
+          <div class="bottom center">Нет аккаунта? <span class="link" style="font-size:15px">Зарегистрироваться</span></div>
+        </div>
+        <div class="home-ind"></div>
+      </div>
+    </div>
+    <div>
+      <div class="cap">A2 · Ошибка</div>
+      <div class="phone A">
+        <div class="status"><span>9:41</span><span class="dots"><i></i><i></i></span></div>
+        <div class="topbar">
+          <div class="iconbtn"><svg class="i"><use href="#arrow-left"/></svg></div>
+          <div class="lang"><svg class="i s"><use href="#globe"/></svg>RU</div>
+        </div>
+        <div class="content">
+          <div class="logo"><div class="mark">J</div>jobflow</div>
+          <h1>Вход</h1>
+          <div class="lead">Войдите, чтобы сохранить вакансию в избранное и вести трекер откликов.</div>
+          <div class="alert"><svg class="i s"><use href="#alert"/></svg><div>Неверный email или пароль. Проверьте данные и попробуйте ещё раз.</div></div>
+          <div class="field">
+            <div class="label">Email</div>
+            <div class="input err"><span class="val">aidana@mail.kz</span></div>
+          </div>
+          <div class="field">
+            <div class="label">Пароль <span class="link">Забыли пароль?<span class="p2">P2</span></span></div>
+            <div class="input err"><span class="val">••••••••</span><svg class="i s muted"><use href="#eye"/></svg></div>
+          </div>
+          <div style="height:8px"></div>
+          <div class="btn">Войти</div>
+          <div class="bottom center">Нет аккаунта? <span class="link" style="font-size:15px">Зарегистрироваться</span></div>
+        </div>
+        <div class="home-ind"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ВАРИАНТ B ================= -->
+<section class="variant">
+  <h2>Вариант B — «Карточка»</h2>
+  <p class="desc">Светло-серый фон, логотип и слоган по центру, форма в белой карточке, как карточки вакансий в списке. Это связывает экран входа с остальным сайтом. Под формой «Создать аккаунт» (обводка, второстепенная кнопка) и «Продолжить без входа»: по CJM пользователь не хочет регистрироваться сразу. Ошибка — красный текст под полем.</p>
+  <div class="row">
+    <div>
+      <div class="cap">B1 · Обычное</div>
+      <div class="phone B">
+        <div class="status"><span>9:41</span><span class="dots"><i></i><i></i></span></div>
+        <div class="topbar">
+          <div class="iconbtn"><svg class="i"><use href="#arrow-left"/></svg></div>
+          <div class="lang"><svg class="i s"><use href="#globe"/></svg>RU</div>
+        </div>
+        <div class="hero">
+          <div class="logo" style="font-size:24px"><div class="mark" style="width:36px;height:36px;font-size:20px;border-radius:10px">J</div>jobflow</div>
+          <div class="tag">IT-карьера в Казахстане в одном месте</div>
+        </div>
+        <div class="card">
+          <h1>Вход в аккаунт</h1>
+          <div class="field">
+            <div class="label">Email</div>
+            <div class="input"><span class="ph val">you@example.com</span></div>
+          </div>
+          <div class="field">
+            <div class="label">Пароль</div>
+            <div class="input"><span class="ph val">Введите пароль</span><svg class="i s muted"><use href="#eye"/></svg></div>
+          </div>
+          <div style="text-align:right;margin:-4px 0 16px"><span class="link">Забыли пароль?<span class="p2">P2</span></span></div>
+          <div class="btn">Войти</div>
+          <div class="or">или</div>
+          <div class="btn-outline">Создать аккаунт</div>
+        </div>
+        <div class="guest center"><span class="link" style="color:var(--muted);font-size:15px">Продолжить без входа</span></div>
+        <div class="home-ind"></div>
+      </div>
+    </div>
+    <div>
+      <div class="cap">B2 · Ошибка</div>
+      <div class="phone B">
+        <div class="status"><span>9:41</span><span class="dots"><i></i><i></i></span></div>
+        <div class="topbar">
+          <div class="iconbtn"><svg class="i"><use href="#arrow-left"/></svg></div>
+          <div class="lang"><svg class="i s"><use href="#globe"/></svg>RU</div>
+        </div>
+        <div class="hero">
+          <div class="logo" style="font-size:24px"><div class="mark" style="width:36px;height:36px;font-size:20px;border-radius:10px">J</div>jobflow</div>
+          <div class="tag">IT-карьера в Казахстане в одном месте</div>
+        </div>
+        <div class="card">
+          <h1>Вход в аккаунт</h1>
+          <div class="field">
+            <div class="label">Email</div>
+            <div class="input err"><span class="val">aidana@mail.kz</span></div>
+          </div>
+          <div class="field">
+            <div class="label">Пароль</div>
+            <div class="input err"><span class="val">••••••••</span><svg class="i s muted"><use href="#eye"/></svg></div>
+            <div class="ferr"><svg class="i xs"><use href="#alert"/></svg>Неверный email или пароль</div>
+          </div>
+          <div style="text-align:right;margin:-4px 0 16px"><span class="link">Забыли пароль?<span class="p2">P2</span></span></div>
+          <div class="btn">Войти</div>
+          <div class="or">или</div>
+          <div class="btn-outline">Создать аккаунт</div>
+        </div>
+        <div class="guest center"><span class="link" style="color:var(--muted);font-size:15px">Продолжить без входа</span></div>
+        <div class="home-ind"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ВАРИАНТ C ================= -->
+<section class="variant">
+  <h2>Вариант C — «Вкладки + контекст»</h2>
+  <p class="desc">Экран открывается как окно поверх текущей страницы (крестик вместо стрелки). Сверху плашка с причиной: «чтобы сохранить Java Developer». Вход и регистрация — две вкладки одного экрана, переключение без перехода. Поля с иконками. Кнопка «Войти» прижата к низу, под большой палец. Ошибка — над кнопкой.</p>
+  <div class="row">
+    <div>
+      <div class="cap">C1 · Обычное</div>
+      <div class="phone C">
+        <div class="status"><span>9:41</span><span class="dots"><i></i><i></i></span></div>
+        <div class="topbar">
+          <div class="iconbtn"><svg class="i"><use href="#x"/></svg></div>
+          <div class="logo" style="font-size:18px"><div class="mark" style="width:24px;height:24px;font-size:14px;border-radius:7px">J</div>jobflow</div>
+          <div class="lang"><svg class="i s"><use href="#globe"/></svg>RU</div>
+        </div>
+        <div class="content">
+          <div class="ctx">
+            <div class="ic"><svg class="i s"><use href="#bookmark"/></svg></div>
+            <div class="t">Войдите, чтобы сохранить <b>«Java Developer»</b> в избранное</div>
+          </div>
+          <div class="seg"><div class="on">Вход</div><div>Регистрация</div></div>
+          <div class="field">
+            <div class="label">Email</div>
+            <div class="input"><svg class="i s muted"><use href="#mail"/></svg><span class="ph val">you@example.com</span></div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <div class="label">Пароль</div>
+            <div class="input"><svg class="i s muted"><use href="#lock"/></svg><span class="ph val">Введите пароль</span><svg class="i s muted"><use href="#eye"/></svg></div>
+          </div>
+          <div class="forgot"><span class="link">Забыли пароль?<span class="p2">P2</span></span></div>
+          <div class="foot">
+            <div class="btn">Войти</div>
+          </div>
+        </div>
+        <div class="home-ind"></div>
+      </div>
+    </div>
+    <div>
+      <div class="cap">C2 · Ошибка</div>
+      <div class="phone C">
+        <div class="status"><span>9:41</span><span class="dots"><i></i><i></i></span></div>
+        <div class="topbar">
+          <div class="iconbtn"><svg class="i"><use href="#x"/></svg></div>
+          <div class="logo" style="font-size:18px"><div class="mark" style="width:24px;height:24px;font-size:14px;border-radius:7px">J</div>jobflow</div>
+          <div class="lang"><svg class="i s"><use href="#globe"/></svg>RU</div>
+        </div>
+        <div class="content">
+          <div class="ctx">
+            <div class="ic"><svg class="i s"><use href="#bookmark"/></svg></div>
+            <div class="t">Войдите, чтобы сохранить <b>«Java Developer»</b> в избранное</div>
+          </div>
+          <div class="seg"><div class="on">Вход</div><div>Регистрация</div></div>
+          <div class="field">
+            <div class="label">Email</div>
+            <div class="input err"><svg class="i s muted"><use href="#mail"/></svg><span class="val">aidana@mail.kz</span></div>
+          </div>
+          <div class="field" style="margin-bottom:0">
+            <div class="label">Пароль</div>
+            <div class="input err"><svg class="i s muted"><use href="#lock"/></svg><span class="val">••••••••</span><svg class="i s muted"><use href="#eye"/></svg></div>
+          </div>
+          <div class="forgot"><span class="link">Забыли пароль?<span class="p2">P2</span></span></div>
+          <div class="foot">
+            <div class="errbar"><svg class="i s"><use href="#alert"/></svg>Неверный email или пароль</div>
+            <div class="btn">Войти</div>
+          </div>
+        </div>
+        <div class="home-ind"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>

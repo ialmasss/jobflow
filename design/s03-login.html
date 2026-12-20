@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>S03 Вход — mobile (итог, вариант B)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* Токены — см. docs/design/brief.md */
+  :root{
+    --accent:#3B5BDB; --accent-hover:#364FC7; --accent-press:#2F44AD; --accent-soft:#EDF2FF;
+    --text:#0F172A; --muted:#64748B; --border:#CBD5E1; --line:#E2E8F0;
+    --bg-soft:#F5F6F8; --error:#DC2626; --disabled-bg:#F1F5F9;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:#E9EBEF;padding:40px}
+  .page-title{font-size:28px;font-weight:700;margin-bottom:4px}
+  .page-sub{color:var(--muted);margin-bottom:32px;max-width:900px;line-height:1.5}
+  .row{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap}
+  .cap{font-size:13px;color:var(--muted);margin-bottom:8px;font-weight:500}
+
+  .phone{width:390px;height:844px;background:var(--bg-soft);border-radius:28px;overflow:hidden;
+         box-shadow:0 1px 3px rgba(0,0,0,.08),0 12px 32px rgba(15,23,42,.10);
+         display:flex;flex-direction:column;position:relative}
+  .status{height:47px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:15px;font-weight:600}
+  .status .dots{display:flex;gap:5px}
+  .status .dots i{width:17px;height:11px;border-radius:3px;background:var(--text);display:block;opacity:.85}
+  .home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--text)}
+
+  svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  svg.s{width:20px;height:20px}
+  svg.xs{width:16px;height:16px}
+
+  .topbar{height:56px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+  .iconbtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+  .lang{height:44px;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:14px;font-weight:600;color:#334155}
+
+  .hero{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px 24px;text-align:center}
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:24px;letter-spacing:-.3px}
+  .logo .mark{width:36px;height:36px;border-radius:10px;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px}
+  .tag{color:var(--muted);font-size:14px}
+
+  .card{margin:0 16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 20px}
+  h1{font-size:22px;font-weight:700;margin-bottom:20px;line-height:1.25}
+  .field{margin-bottom:16px}
+  .label{font-size:14px;font-weight:500;margin-bottom:6px}
+  .input{height:48px;border:1px solid var(--border);border-radius:10px;padding:0 14px;display:flex;align-items:center;gap:10px;font-size:16px;background:#fff}
+  .input .val{flex:1;min-width:0}
+  .input .ph{color:#94A3B8}
+  .input .muted{color:var(--muted)}
+  .input.focus{border:2px solid var(--accent);padding:0 13px}
+  .input.err{border:2px solid var(--error);padding:0 13px}
+  .input.dis{background:var(--disabled-bg);color:var(--muted)}
+  .ferr{color:var(--error);font-size:13px;margin-top:6px;display:flex;gap:6px;align-items:center}
+  .forgot{text-align:right;margin:-4px 0 16px}
+  .link{color:var(--accent);font-weight:500;font-size:14px}
+  .btn{min-height:48px;padding:12px 16px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;
+       display:flex;align-items:center;justify-content:center;gap:10px;text-align:center}
+  .btn.loading{background:var(--accent-press)}
+  .spin{width:18px;height:18px;border-radius:50%;border:2px solid rgba(255,255,255,.35);border-top-color:#fff}
+  .btn-outline{min-height:48px;padding:12px 16px;border-radius:10px;border:1px solid var(--border);font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;background:#fff;text-align:center}
+  .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:20px 0}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .guest{margin-top:auto;padding-bottom:42px;text-align:center;color:var(--muted);font-weight:500;font-size:15px}
+  .p2{font-size:10px;font-weight:700;color:#B45309;background:#FEF3C7;border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:middle}
+
+  .spec{margin-top:48px;max-width:900px;background:#fff;border-radius:12px;padding:24px;line-height:1.6;font-size:14px}
+  .spec h3{font-size:16px;margin-bottom:8px}
+  .spec ul{padding-left:20px}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="12"/><line x1="12" x2="12.01" y1="16" y2="16"/></symbol>
+</svg>
+
+<div class="page-title">S03 Вход — mobile (итог)</div>
+<div class="page-sub">Вариант B «Карточка», акцент <b style="color:#3B5BDB">#3B5BDB</b>. Четыре состояния: обычное, ошибка, отправка (загрузка), казахский язык — проверка длинных строк.</div>
+
+<div class="row" id="row"></div>
+
+<div class="spec">
+  <h3>Поведение (для фронтенда)</h3>
+  <ul>
+    <li>«←» — назад туда, откуда пришёл. После успешного входа — тоже туда, и выполняем действие, ради которого входили (flow F1).</li>
+    <li>Кнопка «Войти» активна всегда; при пустых полях — ошибка под пустым полем («Введите email» / «Введите пароль»).</li>
+    <li>Ответ сервера 401 → обе рамки красные, текст под паролем «Неверный email или пароль». Ошибка исчезает, когда пользователь начинает печатать.</li>
+    <li>Отправка: поля заблокированы, в кнопке спиннер и «Входим…», повторное нажатие не срабатывает.</li>
+    <li>«Глаз» показывает / скрывает пароль. Поле email: <code>type="email"</code>, <code>autocomplete="email"</code>; пароль — <code>autocomplete="current-password"</code>.</li>
+    <li>«Создать аккаунт» → S02. «Продолжить без входа» → назад без действия. «Забыли пароль?» — P2, в MVP скрыть.</li>
+    <li>RU / KZ / EN — переключатель языка, все тексты через ключи переводов.</li>
+  </ul>
+</div>
+
+<script>
+  const T = {
+    ru:{lang:'RU', tag:'IT-карьера в Казахстане в одном месте', h:'Вход в аккаунт', pass:'Пароль', passPh:'Введите пароль',
+        forgot:'Забыли пароль?', login:'Войти', loading:'Входим…', or:'или', create:'Создать аккаунт',
+        guest:'Продолжить без входа', err:'Неверный email или пароль'},
+    kz:{lang:'KZ', tag:'Қазақстандағы IT-мансап бір жерде', h:'Аккаунтқа кіру', pass:'Құпиясөз', passPh:'Құпиясөзді енгізіңіз',
+        forgot:'Құпиясөзді ұмыттыңыз ба?', login:'Кіру', loading:'Кіріп жатырмыз…', or:'немесе', create:'Аккаунт құру',
+        guest:'Кірмей-ақ жалғастыру', err:'Email немесе құпиясөз қате'},
+  };
+
+  function phone(cap, lang, state){
+    const t = T[lang];
+    const emailCls = state==='error' ? 'err' : state==='loading' ? 'dis' : state==='default' ? 'focus' : '';
+    const passCls  = state==='error' ? 'err' : state==='loading' ? 'dis' : '';
+    const email = state==='default' ? '<span class="val">aidana@mail.kz</span>' : '<span class="val">aidana@mail.kz</span>';
+    const pass  = state==='default' ? `<span class="ph val">${t.passPh}</span>` : '<span class="val">••••••••</span>';
+    const btn = state==='loading'
+      ? `<div class="btn loading"><div class="spin"></div>${t.loading}</div>`
+      : `<div class="btn">${t.login}</div>`;
+    return `<div><div class="cap">${cap}</div>
+      <div class="phone">
+        <div class="status"><span>9:41</span><span class="dots"><i></i><i></i></span></div>
+        <div class="topbar">
+          <div class="iconbtn"><svg class="i"><use href="#arrow-left"/></svg></div>
+          <div class="lang"><svg class="i s"><use href="#globe"/></svg>${t.lang}</div>
+        </div>
+        <div class="hero">
+          <div class="logo"><div class="mark">J</div>jobflow</div>
+          <div class="tag">${t.tag}</div>
+        </div>
+        <div class="card">
+          <h1>${t.h}</h1>
+          <div class="field"><div class="label">Email</div><div class="input ${emailCls}">${email}</div></div>
+          <div class="field"><div class="label">${t.pass}</div>
+            <div class="input ${passCls}">${pass}<svg class="i s muted"><use href="#eye"/></svg></div>
+            ${state==='error' ? `<div class="ferr"><svg class="i xs"><use href="#alert"/></svg>${t.err}</div>` : ''}
+          </div>
+          <div class="forgot"><span class="link">${t.forgot}<span class="p2">P2</span></span></div>
+          ${btn}
+          <div class="or">${t.or}</div>
+          <div class="btn-outline">${t.create}</div>
+        </div>
+        <div class="guest">${t.guest}</div>
+        <div class="home-ind"></div>
+      </div></div>`;
+  }
+
+  document.getElementById('row').innerHTML =
+      phone('S03 Вход — mobile · обычное (фокус на email)', 'ru', 'default')
+    + phone('S03 Вход — mobile · ошибка', 'ru', 'error')
+    + phone('S03 Вход — mobile · отправка', 'ru', 'loading')
+    + phone('S03 Вход — mobile · қазақша, ошибка', 'kz', 'error');
+</script>
+</body>
+</html>

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>S03 Вход — вариант B, выбор синего</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --text:#0F172A; --muted:#64748B; --border:#CBD5E1; --line:#E2E8F0;
+    --bg-soft:#F5F6F8; --error:#DC2626;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:Inter,system-ui,sans-serif;color:var(--text);background:#E9EBEF;padding:40px}
+  .page-title{font-size:28px;font-weight:700;margin-bottom:4px}
+  .page-sub{color:var(--muted);margin-bottom:32px;max-width:900px;line-height:1.5}
+  .row{display:flex;gap:32px;align-items:flex-start;flex-wrap:wrap}
+  .opt{width:390px}
+  .opt-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .sw{width:40px;height:40px;border-radius:10px;background:var(--accent);flex:none}
+  .opt-head b{font-size:17px;display:block}
+  .opt-head span{font-size:13px;color:var(--muted)}
+
+  .phone{width:390px;height:844px;background:var(--bg-soft);border-radius:28px;overflow:hidden;
+         box-shadow:0 1px 3px rgba(0,0,0,.08),0 12px 32px rgba(15,23,42,.10);
+         display:flex;flex-direction:column;position:relative}
+  .status{height:47px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 28px;font-size:15px;font-weight:600}
+  .status .dots{display:flex;gap:5px}
+  .status .dots i{width:17px;height:11px;border-radius:3px;background:var(--text);display:block;opacity:.85}
+  .home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:var(--text)}
+
+  svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  svg.s{width:20px;height:20px}
+  svg.xs{width:16px;height:16px}
+
+  .topbar{height:56px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+  .iconbtn{width:44px;height:44px;display:flex;align-items:center;justify-content:center}
+  .lang{height:44px;display:flex;align-items:center;gap:6px;padding:0 12px;font-size:14px;font-weight:600;color:#334155}
+
+  .logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:24px;letter-spacing:-.3px}
+  .logo .mark{width:36px;height:36px;border-radius:10px;background:var(--accent);color:#fff;
+              display:flex;align-items:center;justify-content:center;font-size:20px}
+  .hero{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 16px 24px}
+  .tag{color:var(--muted);font-size:14px}
+  .card{margin:0 16px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 20px}
+  h1{font-size:22px;font-weight:700;margin-bottom:20px}
+  .field{margin-bottom:16px}
+  .label{font-size:14px;font-weight:500;margin-bottom:6px}
+  .input{height:48px;border:1px solid var(--border);border-radius:10px;padding:0 14px;display:flex;align-items:center;gap:10px;font-size:16px;background:#fff}
+  .input .val{flex:1}
+  .input .ph{color:#94A3B8}
+  .input .muted{color:var(--muted)}
+  .input.focus{border:2px solid var(--accent);padding:0 13px}
+  .link{color:var(--accent);font-weight:500;font-size:14px}
+  .btn{height:48px;border-radius:10px;background:var(--accent);color:#fff;font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center}
+  .btn-outline{height:48px;border-radius:10px;border:1px solid var(--border);font-weight:600;font-size:16px;display:flex;align-items:center;justify-content:center;background:#fff}
+  .or{display:flex;align-items:center;gap:12px;color:var(--muted);font-size:13px;margin:20px 0}
+  .or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .guest{margin-top:auto;padding-bottom:42px;text-align:center;color:var(--muted);font-weight:500;font-size:15px}
+  .p2{font-size:10px;font-weight:700;color:#B45309;background:#FEF3C7;border-radius:4px;padding:1px 4px;margin-left:4px;vertical-align:middle}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="arrow-left" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+</svg>
+
+<div class="page-title">S03 Вход — вариант B: какой синий?</div>
+<div class="page-sub">Один и тот же экран в 4 оттенках. Цвет используется только для главной кнопки, ссылок, фокуса поля и логотипа. Все оттенки дают контраст белого текста не ниже 4.5:1 (требование брифа). Поле email показано в фокусе, чтобы была видна рамка.</div>
+
+<div class="row" id="row"></div>
+
+<template id="tpl">
+  <div class="opt">
+    <div class="opt-head"><div class="sw"></div><div><b class="name"></b><span class="meta"></span></div></div>
+    <div class="phone">
+      <div class="status"><span>9:41</span><span class="dots"><i></i><i></i></span></div>
+      <div class="topbar">
+        <div class="iconbtn"><svg class="i"><use href="#arrow-left"/></svg></div>
+        <div class="lang"><svg class="i s"><use href="#globe"/></svg>RU</div>
+      </div>
+      <div class="hero">
+        <div class="logo"><div class="mark">J</div>jobflow</div>
+        <div class="tag">IT-карьера в Казахстане в одном месте</div>
+      </div>
+      <div class="card">
+        <h1>Вход в аккаунт</h1>
+        <div class="field">
+          <div class="label">Email</div>
+          <div class="input focus"><span class="val">aidana@mail.kz</span></div>
+        </div>
+        <div class="field">
+          <div class="label">Пароль</div>
+          <div class="input"><span class="ph val">Введите пароль</span><svg class="i s muted"><use href="#eye"/></svg></div>
+        </div>
+        <div style="text-align:right;margin:-4px 0 16px"><span class="link">Забыли пароль?<span class="p2">P2</span></span></div>
+        <div class="btn">Войти</div>
+        <div class="or">или</div>
+        <div class="btn-outline">Создать аккаунт</div>
+      </div>
+      <div class="guest">Продолжить без входа</div>
+      <div class="home-ind"></div>
+    </div>
+  </div>
+</template>
+
+<script>
+  const options = [
+    ["1 · Морской",       "#0369A1", "5.9:1 · спокойный, с бирюзой (как в прошлый раз)"],
+    ["2 · Ярко-синий",    "#1E6FD9", "4.9:1 · светлее и живее, классический"],
+    ["3 · Насыщенный",    "#2563EB", "5.2:1 · чистый яркий синий, современный"],
+    ["4 · Сине-фиолетовый","#3B5BDB", "5.7:1 · с лёгким индиго, самый «свой»"],
+  ];
+  const row = document.getElementById('row'), tpl = document.getElementById('tpl');
+  for (const [name, hex, meta] of options) {
+    const n = tpl.content.cloneNode(true), opt = n.querySelector('.opt');
+    opt.style.setProperty('--accent', hex);
+    n.querySelector('.name').textContent = name + ' — ' + hex;
+    n.querySelector('.meta').textContent = meta;
+    row.appendChild(n);
+  }
+</script>
+</body>
+</html>
