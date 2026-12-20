@@ -2,6 +2,7 @@ package com.almas.jobflow.config;
 
 import com.almas.jobflow.security.JwtAuthFilter;
 import com.almas.jobflow.security.JwtUtil;
+import jakarta.servlet.DispatcherType;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
@@ -34,6 +35,10 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .authorizeHttpRequests(auth -> auth
+                        // Пересылка ошибки на внутренний /error (404, 405, 500...) открыта всем.
+                        // Иначе токен при пересылке не учитывается и любая ошибка превращается в 401.
+                        // Адрес /error, открытый напрямую из браузера, это правило не открывает.
+                        .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
                         .requestMatchers("/api/auth/**").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/vacancies/**").permitAll()
                         .anyRequest().authenticated())

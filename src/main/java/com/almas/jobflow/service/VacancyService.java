@@ -9,6 +9,7 @@ import com.almas.jobflow.repository.VacancySpecifications;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -28,11 +29,19 @@ public class VacancyService {
     }
 
     public Page<VacancySummaryResponse> search(VacancySearchFilter filter, Pageable pageable) {
-        Pageable safePageable = pageable.getPageSize() > MAX_PAGE_SIZE
-                ? PageRequest.of(pageable.getPageNumber(), MAX_PAGE_SIZE, pageable.getSort())
-                : pageable;
+        int size = Math.min(pageable.getPageSize(), MAX_PAGE_SIZE);
+        Pageable safePageable = PageRequest.of(pageable.getPageNumber(), size, nullsLast(pageable.getSort()));
         return repository.findAll(VacancySpecifications.from(filter), safePageable)
                 .map(VacancySummaryResponse::from);
+    }
+
+    /**
+     * Пустые значения (нет зарплаты, нет даты) — всегда в конце списка.
+     * Без этого PostgreSQL при сортировке по убыванию ставит NULL в начало,
+     * и «сначала дорогие» показывал бы первыми вакансии без зарплаты.
+     */
+    static Sort nullsLast(Sort sort) {
+        return Sort.by(sort.stream().map(Sort.Order::nullsLast).toList());
     }
 
     public VacancyResponse getById(Long id) {
