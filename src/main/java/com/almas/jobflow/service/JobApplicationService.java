@@ -3,6 +3,7 @@ package com.almas.jobflow.service;
 import com.almas.jobflow.dto.JobApplicationRequest;
 import com.almas.jobflow.dto.JobApplicationResponse;
 import com.almas.jobflow.exception.ConflictException;
+import com.almas.jobflow.exception.DatabaseErrors;
 import com.almas.jobflow.exception.FieldValidationException;
 import com.almas.jobflow.exception.ResourceNotFoundException;
 import com.almas.jobflow.model.ApplicationStatus;
@@ -12,6 +13,7 @@ import com.almas.jobflow.model.Vacancy;
 import com.almas.jobflow.repository.JobApplicationRepository;
 import com.almas.jobflow.repository.UserRepository;
 import com.almas.jobflow.repository.VacancyRepository;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -49,14 +51,24 @@ public class JobApplicationService {
         if (request.vacancyId() != null) {
             request = fillFromVacancy(ownerEmail, request);
         }
-        validateRequired(request);
+        // У отклика из вакансии компании может не быть: не у всех вакансий она указана (BUG-008).
+        validateRequired(request, request.vacancyId() != null);
 
         JobApplication application = new JobApplication();
         application.setOwner(owner);
         application.setStatus(ApplicationStatus.APPLIED);
         application.setVacancyId(request.vacancyId());
         applyRequest(application, request);
-        return JobApplicationResponse.from(repository.save(application));
+        try {
+            return JobApplicationResponse.from(repository.save(application));
+        } catch (DataIntegrityViolationException ex) {
+            // Двойной клик «Добавить в трекер»: оба запроса прошли проверку в fillFromVacancy,
+            // но второй база не пустила (одна вакансия — один отклик). Отвечаем 409, а не 500 (BUG-002).
+            if (DatabaseErrors.isViolationOf(ex, "uk_job_application_user_vacancy")) {
+                throw new ConflictException("Vacancy already in tracker");
+            }
+            throw ex;
+        }
     }
 
     /**
@@ -81,9 +93,9 @@ public class JobApplicationService {
     }
 
     /** Обязательные поля. Ответ — 400 в формате «поле → сообщение», как у обычной валидации. */
-    private static void validateRequired(JobApplicationRequest request) {
+    private static void validateRequired(JobApplicationRequest request, boolean companyOptional) {
         Map<String, String> errors = new LinkedHashMap<>();
-        if (isBlank(request.companyName())) {
+        if (!companyOptional && isBlank(request.companyName())) {
             errors.put("companyName", "must not be blank");
         }
         if (isBlank(request.jobTitle())) {
@@ -95,6 +107,10 @@ public class JobApplicationService {
         if (!errors.isEmpty()) {
             throw new FieldValidationException(errors);
         }
+    }
+
+    private static String blankToNull(String value) {
+        return isBlank(value) ? null : value.trim();
     }
 
     private static boolean isBlank(String value) {
@@ -114,7 +130,10 @@ public class JobApplicationService {
 
     public JobApplicationResponse update(String ownerEmail, Long id, JobApplicationRequest request) {
         JobApplication application = findOrThrow(ownerEmail, id);
-        validateRequired(request);
+        // Компания необязательна у отклика из вакансии. Если вакансию уже удалили (vacancyId стал null),
+        // узнаём такой отклик по тому, что компании у него и так нет — иначе его нельзя было бы изменить.
+        boolean companyOptional = application.getVacancyId() != null || isBlank(application.getCompanyName());
+        validateRequired(request, companyOptional);
         applyRequest(application, request);
         return JobApplicationResponse.from(repository.save(application));
     }
@@ -129,9 +148,10 @@ public class JobApplicationService {
     }
 
     private void applyRequest(JobApplication application, JobApplicationRequest request) {
-        application.setCompanyName(request.companyName());
-        application.setJobTitle(request.jobTitle());
-        application.setJobUrl(request.jobUrl());
+        // Пустую строку храним как null: «компании нет» должно выглядеть одинаково.
+        application.setCompanyName(blankToNull(request.companyName()));
+        application.setJobTitle(request.jobTitle().trim());
+        application.setJobUrl(blankToNull(request.jobUrl()));
         if (request.status() != null) {
             application.setStatus(request.status());
         }
