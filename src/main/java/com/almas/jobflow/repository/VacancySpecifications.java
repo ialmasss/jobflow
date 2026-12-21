@@ -1,16 +1,19 @@
 package com.almas.jobflow.repository;
 
 import com.almas.jobflow.dto.VacancySearchFilter;
+import com.almas.jobflow.model.ExperienceLevel;
 import com.almas.jobflow.model.Vacancy;
 import org.springframework.data.jpa.domain.Specification;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Objects;
 
 /**
  * Specification — это кусочек условия WHERE. Мы добавляем только те условия,
  * которые пользователь реально указал, и склеиваем их через AND.
+ * Внутри одного фильтра с несколькими значениями (город, опыт) — IN, то есть «ИЛИ».
  * Например, q=java&remote=true превратится в:
  *   WHERE (lower(title) LIKE '%java%' OR ...) AND remote = true
  */
@@ -29,15 +32,26 @@ public final class VacancySpecifications {
                     cb.like(cb.lower(root.get("companyName")), pattern, '\\'),
                     cb.like(cb.lower(root.get("skills")), pattern, '\\')));
         }
-        if (filter.city() != null && !filter.city().isBlank()) {
-            String city = filter.city().trim().toLowerCase(Locale.ROOT);
-            parts.add((root, query, cb) -> cb.equal(cb.lower(root.get("city")), city));
+        // Несколько городов — «ИЛИ»: WHERE lower(city) IN ('алматы', 'астана').
+        // Пустые значения (?city=) пропускаем, как и раньше.
+        List<String> cities = filter.city() == null ? List.of() : filter.city().stream()
+                .filter(city -> city != null && !city.isBlank())
+                .map(city -> city.trim().toLowerCase(Locale.ROOT))
+                .distinct()
+                .toList();
+        if (!cities.isEmpty()) {
+            parts.add((root, query, cb) -> cb.lower(root.get("city")).in(cities));
         }
         if (filter.remote() != null) {
             parts.add((root, query, cb) -> cb.equal(root.get("remote"), filter.remote()));
         }
-        if (filter.experience() != null) {
-            parts.add((root, query, cb) -> cb.equal(root.get("experience"), filter.experience()));
+        // Несколько уровней опыта — тоже «ИЛИ». Пустой ?experience= превращается в null — пропускаем.
+        List<ExperienceLevel> levels = filter.experience() == null ? List.of() : filter.experience().stream()
+                .filter(Objects::nonNull)
+                .distinct()
+                .toList();
+        if (!levels.isEmpty()) {
+            parts.add((root, query, cb) -> root.get("experience").in(levels));
         }
         if (filter.source() != null) {
             parts.add((root, query, cb) -> cb.equal(root.get("source"), filter.source()));

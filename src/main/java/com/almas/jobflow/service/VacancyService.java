@@ -1,5 +1,6 @@
 package com.almas.jobflow.service;
 
+import com.almas.jobflow.dto.CityCountResponse;
 import com.almas.jobflow.dto.VacancyResponse;
 import com.almas.jobflow.dto.VacancySearchFilter;
 import com.almas.jobflow.dto.VacancySummaryResponse;
@@ -71,5 +72,9 @@ public class VacancyService {
 
     public List<String> getCities() {
         return repository.findAllCities();
+    }
+
+    public List<CityCountResponse> getCityCounts() {
+        return repository.countByCity();
     }
 }

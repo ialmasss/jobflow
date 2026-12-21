@@ -1,5 +1,6 @@
 package com.almas.jobflow.repository;
 
+import com.almas.jobflow.dto.CityCountResponse;
 import com.almas.jobflow.model.Vacancy;
 import com.almas.jobflow.model.VacancySource;
 import org.springframework.data.jpa.repository.JpaRepository;
@@ -27,4 +28,13 @@ public interface VacancyRepository extends JpaRepository<Vacancy, Long>, JpaSpec
 
     @Query("select distinct v.city from Vacancy v where v.city is not null order by v.city")
     List<String> findAllCities();
+
+    /** Города с числом вакансий: сначала самые большие, при равенстве — по алфавиту. */
+    @Query("""
+            select new com.almas.jobflow.dto.CityCountResponse(v.city, count(v))
+            from Vacancy v
+            where v.city is not null
+            group by v.city
+            order by count(v) desc, v.city""")
+    List<CityCountResponse> countByCity();
 }

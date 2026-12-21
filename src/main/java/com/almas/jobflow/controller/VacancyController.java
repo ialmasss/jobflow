@@ -1,5 +1,6 @@
 package com.almas.jobflow.controller;
 
+import com.almas.jobflow.dto.CityCountResponse;
 import com.almas.jobflow.dto.VacancyResponse;
 import com.almas.jobflow.dto.VacancySearchFilter;
 import com.almas.jobflow.dto.VacancySummaryResponse;
@@ -18,7 +19,7 @@ import java.util.List;
 /**
  * Публичные эндпоинты вакансий — смотреть их можно без входа в аккаунт.
  *
- * Пример: GET /api/vacancies?q=java&city=Алматы&remote=false&page=0&size=20&sort=publishedAt,desc
+ * Пример: GET /api/vacancies?q=java&city=Алматы&city=Астана&remote=false&page=0&size=20&sort=publishedAt,desc
  */
 @RestController
 @RequestMapping("/api/vacancies")
@@ -47,5 +48,14 @@ public class VacancyController {
     @GetMapping("/cities")
     public List<String> getCities() {
         return service.getCities();
+    }
+
+    /**
+     * Города с числом вакансий («Алматы 512») для фильтра на desktop.
+     * Отдельный адрес, чтобы не ломать формат /cities — его уже использует фронтенд.
+     */
+    @GetMapping("/cities/counts")
+    public List<CityCountResponse> getCityCounts() {
+        return service.getCityCounts();
     }
 }
