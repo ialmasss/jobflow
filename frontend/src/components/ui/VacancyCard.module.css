@@ -1,0 +1,209 @@
+/* Общие части */
+.title {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.link {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+/* Ссылка растягивается на всю карточку */
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.link:focus-visible::after {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+  border-radius: inherit;
+}
+
+.salary {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.noSalary {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.meta {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.metaDark {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.time {
+  color: var(--text-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* Закладка: иконка 20–22 px, область нажатия 44 × 44, лежит над растянутой ссылкой */
+.save {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: -12px -12px -12px 0;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.save:hover {
+  background: var(--bg-soft);
+}
+
+.save[aria-pressed='true'] {
+  color: var(--accent);
+}
+
+/* ---- Vacancy Row (mobile) ---- */
+.row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.top .title {
+  flex: 1;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-top: 2px;
+}
+
+/* ---- Vacancy Card (desktop) ---- */
+.card {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  transition: border-color 0.15s;
+}
+
+.card:hover {
+  border-color: var(--border);
+}
+
+.cardLeft {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.titleLg {
+  font-size: 18px;
+}
+
+.card .salary,
+.card .noSalary {
+  font-size: 16px;
+}
+
+.card .meta {
+  font-size: 15px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 0 0;
+  list-style: none;
+}
+
+.cardRight {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.cardRight .save {
+  margin: -11px -11px 0 0;
+}
+
+.source {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card .time {
+  font-size: 13px;
+}
+
+/* ---- Vacancy Card Compact ---- */
+.compact {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+.compactHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.compactTitle {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.compactTitle .link {
+  color: var(--text);
+}

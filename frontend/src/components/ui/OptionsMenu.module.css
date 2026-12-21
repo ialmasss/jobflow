@@ -1,0 +1,49 @@
+.menu {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  min-width: 100%;
+  max-height: 320px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  box-shadow: 0 8px 24px rgb(15 23 42 / 12%);
+  list-style: none;
+  outline: none;
+}
+
+.end {
+  right: 0;
+  left: auto;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 10px;
+  border-radius: 8px;
+  font-size: 15px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+/* Пункт под курсором или стрелками */
+.option[data-active] {
+  background: var(--bg-soft);
+}
+
+.option[aria-selected='true'] {
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.label {
+  flex: 1;
+}

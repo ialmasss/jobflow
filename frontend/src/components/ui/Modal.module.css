@@ -1,0 +1,69 @@
+.modal {
+  width: calc(100% - 32px);
+  max-width: 560px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-card-lg);
+  background: var(--bg);
+  color: var(--text);
+  box-shadow: 0 16px 48px rgb(15 23 42 / 20%);
+}
+
+.modal::backdrop {
+  background: rgb(15 23 42 / 40%);
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 20px 16px 12px 24px;
+}
+
+.title {
+  font-size: 20px;
+}
+
+.body {
+  padding: 0 24px 24px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid var(--line);
+  background: var(--bg-soft);
+}
+
+/* Кнопки в подвале: 140 px, но длинный казахский текст может расширить */
+.footer > * {
+  min-width: 140px;
+}
+
+/* На узком телефоне кнопки растягиваются на всю ширину */
+@media (max-width: 420px) {
+  .footer > * {
+    flex: 1;
+  }
+}
+
+.lg {
+  max-width: 720px;
+}
+
+/* Крестик и дополнительная кнопка справа рядом */
+.header > h2 {
+  flex: 1;
+}

@@ -1,0 +1,204 @@
+/* Глобальные стили Jobflow.
+   Переменные названы так же, как в design/jobflow.pen ($accent → --accent и т. д.),
+   чтобы код легко сверять с дизайном. Стили отдельных компонентов — в *.module.css рядом с ними. */
+@import '@fontsource-variable/inter';
+
+:root {
+  /* Цвета из дизайна (страница 00 Design system → Foundations) */
+  --accent: #3b5bdb;
+  --accent-hover: #364fc7;
+  --accent-press: #2f44ad;
+  --accent-soft: #edf2ff;
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --text-secondary: #334155; /* в дизайне без переменной: меню шапки, мета-данные, тексты модалки */
+  --placeholder: #94a3b8;
+  --border: #cbd5e1; /* рамки полей и кнопок */
+  --line: #e2e8f0; /* разделители и рамки карточек */
+  --bg: #ffffff;
+  --bg-soft: #f5f6f8;
+  --disabled-bg: #f1f5f9;
+  --success: #16a34a;
+  --warning: #f59e0b;
+  --error: #dc2626;
+
+  /* Скругления */
+  --radius-badge: 6px;
+  --radius-control: 10px; /* кнопки, поля */
+  --radius-card: 12px;
+  --radius-card-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Высота нижней навигации (без «чёлки» iPhone) — нужна, чтобы контент и тосты не прятались под ней */
+  --bottom-nav-height: 56px;
+
+  font-family: 'Inter Variable', Inter, system-ui, 'Segoe UI', Roboto, sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 360px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+/* Длинные казахские слова не должны ломать вёрстку */
+h1,
+h2,
+h3 {
+  overflow-wrap: anywhere;
+}
+
+/* Типографика из дизайна: H1 mobile 24/700, H1 desktop 30/700, H2 22/700, H3 18/700 */
+h1 {
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+h2 {
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+h3 {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+a {
+  color: var(--accent);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+/* Видимый фокус для клавиатуры (мышью рамка не появляется) */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Текст только для экранных дикторов */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Крутилка загрузки (иконка loader-circle) */
+.spin {
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spin {
+    animation-duration: 2.5s;
+  }
+}
+
+/* Контейнер страницы. Mobile first: поля 16 px; desktop: контент до 1200 px по центру */
+.page {
+  max-width: 1248px; /* 1200 + поля 24 × 2 */
+  margin: 0 auto;
+  padding: 24px 16px;
+}
+
+@media (min-width: 1024px) {
+  .page {
+    padding: 32px 24px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+}
+
+/* ---- Заглушка экрана (пока экран не свёрстан) ---- */
+.placeholder__id {
+  margin-bottom: 4px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.placeholder__note {
+  margin-top: 8px;
+  color: var(--text-muted);
+}
+
+/* ---- S23 404 ---- */
+.not-found {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 48px 0;
+  text-align: center;
+}
+
+.not-found p {
+  color: var(--text-muted);
+}
+
+.not-found__button {
+  margin-top: 16px;
+}
+
+.not-found__code {
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--accent) !important;
+}
+
+/* Пока открыто модальное окно или нижняя панель — страница под ним не прокручивается */
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* Контент не прячется под нижней навигацией */
+body.has-bottom-nav main {
+  padding-bottom: calc(var(--bottom-nav-height) + env(safe-area-inset-bottom));
+}
+
+@media (min-width: 1024px) {
+  body.has-bottom-nav main {
+    padding-bottom: 0;
+  }
+}

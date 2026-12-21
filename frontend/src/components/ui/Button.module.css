@@ -1,0 +1,116 @@
+/* Дизайн: Button primary / outline / text — default, hover, disabled, loading */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+}
+
+.full {
+  width: 100%;
+}
+
+.sm {
+  min-height: 40px;
+  padding: 4px 18px;
+  font-size: 14px;
+}
+
+/* primary */
+.primary {
+  background: var(--accent);
+  color: #fff;
+}
+
+.primary:hover {
+  background: var(--accent-hover);
+}
+
+.primary:active,
+.primary[data-loading] {
+  background: var(--accent-press);
+}
+
+.primary:disabled:not([data-loading]) {
+  background: var(--line);
+  color: var(--placeholder);
+}
+
+/* danger — как primary, но красная (подтверждение удаления в Modal) */
+.danger {
+  background: var(--error);
+  color: #fff;
+}
+
+.danger:hover {
+  background: #b91c1c;
+}
+
+.danger:disabled:not([data-loading]) {
+  background: var(--line);
+  color: var(--placeholder);
+}
+
+/* outline */
+.outline {
+  border-color: var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+.outline:hover {
+  background: var(--bg-soft);
+}
+
+.outline:disabled:not([data-loading]) {
+  background: var(--bg);
+  color: var(--placeholder);
+}
+
+/* text: высота 44, поля 10, размер 15 */
+.text {
+  min-height: 44px;
+  padding: 4px 10px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 15px;
+}
+
+.text:hover {
+  background: var(--accent-soft);
+}
+
+.text:disabled {
+  background: transparent;
+  color: var(--placeholder);
+}
+
+/* soft — светло-синяя («В трекер», «В избранное» на S06 mobile) */
+.soft {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.soft:hover {
+  background: #dbe4ff;
+}
+
+.soft:disabled:not([data-loading]) {
+  background: var(--bg-soft);
+  color: var(--placeholder);
+}

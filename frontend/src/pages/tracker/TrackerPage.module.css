@@ -1,0 +1,567 @@
+/* ================= Mobile (S07 mobile) ================= */
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh - var(--bottom-nav-height));
+  background: var(--bg-soft);
+}
+
+.header {
+  padding: 16px 16px 0;
+  background: var(--bg);
+}
+
+.headerInner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.title {
+  font-size: 26px;
+  line-height: 1.2;
+}
+
+.subtitle {
+  margin-top: 4px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.addDesktop {
+  display: none;
+}
+
+/* Цифры: серая плашка с тремя ячейками через разделители */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  margin: 0 0 12px;
+  padding: 12px 0;
+  border-radius: var(--radius-card);
+  background: var(--bg-soft);
+}
+
+.stat {
+  display: flex;
+  flex-direction: column-reverse; /* значение сверху, подпись снизу (dt идёт первым ради экранных дикторов) */
+  align-items: center;
+  gap: 2px;
+  min-width: 0;
+  padding: 0 6px;
+  text-align: center;
+}
+
+.stat + .stat {
+  border-left: 1px solid var(--line);
+}
+
+.statValue {
+  display: flex;
+  align-items: center;
+  min-height: 30px;
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.statLabel {
+  overflow: hidden;
+  max-width: 100%;
+  color: var(--text-muted);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.accentValue {
+  color: var(--accent);
+}
+
+.successValue {
+  color: var(--success);
+}
+
+/* Вкладки-статусы: ряд листается вбок */
+.tabs {
+  display: flex;
+  gap: 4px;
+  padding: 0 8px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.tab {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  height: 48px;
+  padding: 0 10px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.tab[aria-selected='true'] {
+  border-bottom-color: var(--accent);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.tabCount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  background: var(--line);
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.tab[aria-selected='true'] .tabCount {
+  background: var(--accent);
+  color: #fff;
+}
+
+.tabPanel {
+  flex: 1;
+  /* место под плавающую кнопку, чтобы она не закрывала последнюю карточку */
+  padding: 16px 16px 88px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Карточка отклика */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px 8px 14px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+.card:hover {
+  border-color: var(--border);
+}
+
+.card:has(.cardLink:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.card[draggable='true'] {
+  cursor: grab;
+}
+
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.cardText {
+  flex: 1;
+  min-width: 0;
+}
+
+.cardTitle {
+  font-size: 16px;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.cardLink {
+  color: inherit;
+  text-decoration: none;
+  outline: none;
+}
+
+/* Вся карточка нажимается как ссылка */
+.cardLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.cardCompany {
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.noCompany {
+  font-style: italic;
+}
+
+/* «⋮» лежит поверх ссылки и нажимается отдельно */
+.menuButton {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-top: -4px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+
+.menuButton:hover {
+  background: var(--bg-soft);
+  color: var(--text);
+}
+
+.cardFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-right: 6px;
+}
+
+.cardDate {
+  color: var(--text-muted);
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.interview {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-right: 6px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fffbeb;
+  color: #b45309;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.interview svg {
+  flex-shrink: 0;
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+.skeletonInline {
+  display: flex;
+  gap: 8px;
+}
+
+.columnEmpty {
+  padding: 24px 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.sentinel {
+  min-height: 1px;
+}
+
+/* Пустой трекер и ошибка */
+.panel {
+  flex: 1;
+  padding: 48px 16px;
+}
+
+.emptyAction {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.emptyAction > * {
+  min-width: 220px;
+}
+
+/* Плавающая кнопка над нижней навигацией */
+.fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(var(--bottom-nav-height) + 16px + env(safe-area-inset-bottom));
+  z-index: 5;
+  min-height: 52px;
+  padding: 6px 22px;
+  border-radius: var(--radius-pill);
+  box-shadow: 0 8px 24px rgb(59 91 219 / 35%);
+}
+
+/* Меню «⋮» */
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text);
+}
+
+.actionsLabel {
+  color: var(--text-muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.actionList {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+}
+
+.actionGroup {
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+.action {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 0 8px;
+  border: none;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.action:hover:not(:disabled) {
+  background: var(--bg-soft);
+}
+
+.action:disabled {
+  cursor: default;
+}
+
+.actionText {
+  flex: 1;
+}
+
+.actionIcon {
+  color: var(--text-muted);
+}
+
+.actionHint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.danger {
+  color: var(--error);
+}
+
+.statusDot {
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.APPLIED {
+  background: var(--accent);
+}
+
+.INTERVIEW {
+  background: #f59e0b;
+}
+
+.OFFER {
+  background: #16a34a;
+}
+
+.REJECTED {
+  background: #dc2626;
+}
+
+/* ================= Desktop (S07 desktop — канбан) ================= */
+.board {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .page {
+    min-height: calc(100dvh - 64px);
+  }
+
+  .header {
+    padding: 32px 24px 24px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .headerInner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: start;
+    gap: 20px 24px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .addDesktop {
+    display: inline-flex;
+    min-width: 310px;
+  }
+
+  .stats {
+    grid-column: 1 / -1;
+    gap: 16px;
+    margin: 0;
+    padding: 0;
+    background: none;
+  }
+
+  .stat {
+    align-items: flex-start;
+    padding: 14px 18px;
+    border-radius: 12px;
+    background: var(--bg-soft);
+    text-align: left;
+  }
+
+  .stat + .stat {
+    border-left: none;
+  }
+
+  .statValue {
+    font-size: 24px;
+  }
+
+  .board {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+    width: 100%;
+    max-width: 1248px;
+    margin: 0 auto;
+    padding: 24px;
+  }
+
+  .column {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-height: 480px;
+    padding: 12px;
+    border-radius: 14px;
+    background: #eceff4;
+  }
+
+  .column[data-drop] {
+    background: #e4e9f7;
+  }
+
+  .columnTitle {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 4px 4px 0;
+    font-size: 15px;
+  }
+
+  .columnCount {
+    margin-left: auto;
+    padding: 1px 8px;
+    border-radius: var(--radius-pill);
+    background: var(--bg);
+    color: var(--text-muted);
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  /* Место, куда упадёт карточка */
+  .dropZone {
+    height: 96px;
+    border: 2px dashed var(--accent);
+    border-radius: var(--radius-card);
+    background: rgb(59 91 219 / 6%);
+  }
+
+  .card {
+    gap: 10px;
+    padding: 12px 6px 12px 12px;
+  }
+
+  .cardTitle {
+    font-size: 15px;
+  }
+
+  .cardCompany {
+    font-size: 13px;
+  }
+
+  .cardDate {
+    font-size: 13px;
+  }
+
+  .interview {
+    font-size: 13px;
+  }
+
+  .panel {
+    width: calc(100% - 48px);
+    max-width: 1200px;
+    margin: 24px auto;
+    padding: 120px 24px;
+    border-radius: 16px;
+    background: var(--bg);
+  }
+}

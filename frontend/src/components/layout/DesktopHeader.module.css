@@ -1,0 +1,104 @@
+.header {
+  display: none; /* mobile first: на телефоне шапки нет */
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+@media (min-width: 1024px) {
+  .header {
+    display: block;
+  }
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  max-width: 1248px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.logo {
+  flex-shrink: 0;
+  border-radius: 10px;
+  text-decoration: none;
+}
+
+.nav {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+  overflow-x: auto; /* запасной вариант, если длинные казахские названия не влезут */
+  scrollbar-width: none;
+}
+
+.navLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-secondary);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.navLink:hover {
+  color: var(--accent);
+}
+
+/* Активный раздел — синий и жирнее (как на S05 desktop) */
+.navLink[aria-current='page'] {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.right {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Узкие ноутбуки: чуть плотнее, чтобы влезли все разделы */
+@media (max-width: 1279px) {
+  .inner {
+    gap: 20px;
+  }
+
+  .nav {
+    gap: 16px;
+  }
+
+  .navLink {
+    font-size: 14px;
+  }
+}
+
+/* Вошедший пользователь: кружок с первой буквой имени */
+.avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.avatar:hover {
+  background: #dbe4ff;
+}
+
+/* Короткая шапка (S02, S03): только логотип и язык */
+.minimal .inner {
+  justify-content: space-between;
+}

@@ -1,0 +1,45 @@
+/* Общие стили форм S02 и S03 */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* «— или —» */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+/* «Уже есть аккаунт? Войти» */
+.switch {
+  color: var(--text-muted);
+  font-size: 15px;
+  text-align: center;
+}
+
+.switch a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 4px;
+  font-weight: 600;
+  text-decoration: none;
+}

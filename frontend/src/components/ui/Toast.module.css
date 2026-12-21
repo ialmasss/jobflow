@@ -1,0 +1,97 @@
+/* Тост внизу по центру. Если на экране есть нижняя навигация — поднимается над ней */
+.region {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom));
+  left: 16px;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+
+:global(body.has-bottom-nav) .region {
+  bottom: calc(var(--bottom-nav-height) + 12px + env(safe-area-inset-bottom));
+}
+
+/* На компьютере нижней навигации нет — тост снова у самого низа */
+@media (min-width: 1024px) {
+  :global(body.has-bottom-nav) .region {
+    bottom: 16px;
+  }
+}
+
+.slot {
+  width: 100%;
+  max-width: 420px;
+  pointer-events: auto;
+  animation: slide-up 0.2s ease-out;
+}
+
+@keyframes slide-up {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slot {
+    animation: none;
+  }
+}
+
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 6px 8px 6px 16px;
+  border-radius: var(--radius-card);
+  background: #0f172a;
+  color: #fff;
+  box-shadow: 0 8px 24px rgb(15 23 42 / 20%);
+}
+
+.iconAction,
+.iconSuccess,
+.iconError {
+  flex-shrink: 0;
+}
+
+.iconAction {
+  color: #93c5fd;
+}
+
+.iconSuccess {
+  color: #4ade80;
+}
+
+.iconError {
+  color: #f87171;
+}
+
+.text {
+  flex: 1;
+  font-size: 15px;
+}
+
+.action {
+  min-height: 44px;
+  padding: 0 10px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: #a5b4fc;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.action:hover {
+  background: rgb(255 255 255 / 8%);
+}
+
+.muted {
+  color: #cbd5e1;
+}
