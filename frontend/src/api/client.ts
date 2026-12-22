@@ -32,7 +32,9 @@ export class ApiError extends Error {
   }
 }
 
-type Query = Record<string, string | number | boolean | null | undefined>
+type QueryValue = string | number | boolean | null | undefined
+// Массив = параметр повторяется: city=Алматы&city=Астана (docs/api.md)
+type Query = Record<string, QueryValue | QueryValue[]>
 
 type RequestOptions = {
   query?: Query
@@ -42,9 +44,11 @@ type RequestOptions = {
 
 function buildUrl(path: string, query?: Query): string {
   const url = new URL(API_URL + path)
-  for (const [key, value] of Object.entries(query ?? {})) {
-    // Пустые фильтры не отправляем совсем: так сервер понимает «без фильтра»
-    if (value !== undefined && value !== null && value !== '') url.searchParams.set(key, String(value))
+  for (const [key, raw] of Object.entries(query ?? {})) {
+    for (const value of Array.isArray(raw) ? raw : [raw]) {
+      // Пустые фильтры не отправляем совсем: так сервер понимает «без фильтра»
+      if (value !== undefined && value !== null && value !== '') url.searchParams.append(key, String(value))
+    }
   }
   return url.toString()
 }

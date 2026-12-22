@@ -4,7 +4,7 @@ import styles from './Checkbox.module.css'
 
 type Props = Omit<InputHTMLAttributes<HTMLInputElement>, 'type'> & {
   label: ReactNode
-  count?: number // число справа серым (например, сколько вакансий в городе)
+  count?: number | string // число справа серым (например, сколько вакансий в городе)
 }
 
 // Дизайн: Checkbox off / on / disabled. Внутри — настоящий <input type="checkbox">,

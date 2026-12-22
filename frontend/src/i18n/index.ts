@@ -29,12 +29,31 @@ export function isLanguage(value: string | null | undefined): value is Language 
   return value != null && (LANGUAGES as readonly string[]).includes(value)
 }
 
-// Язык при запуске: из адреса (?lang=kk — удобно для ссылок и проверки), иначе сохранённый, иначе русский
-function initialLanguage(): Language {
+// Язык задан в адресе (?lang=kk) — удобно для ссылок и проверки. Такой выбор главнее языка из профиля.
+export function languageFromUrl(): Language | null {
   const fromUrl = new URLSearchParams(window.location.search).get('lang')
-  if (isLanguage(fromUrl)) return fromUrl
+  return isLanguage(fromUrl) ? fromUrl : null
+}
+
+// Язык браузера: первый из navigator.languages, который мы знаем. «kk-KZ» → kk, «en-US» → en.
+function browserLanguage(): Language | null {
+  const list = navigator.languages?.length ? navigator.languages : [navigator.language]
+  for (const tag of list) {
+    const code = tag?.toLowerCase().split('-')[0]
+    if (isLanguage(code)) return code
+  }
+  return null
+}
+
+// Язык при запуске (flow F6): адрес → сохранённый на устройстве → язык браузера → русский.
+// Для вошедшего потом подставляется язык из профиля (auth/AuthProvider.tsx).
+function initialLanguage(): Language {
+  return languageFromUrl() ?? savedLanguage() ?? browserLanguage() ?? DEFAULT_LANGUAGE
+}
+
+function savedLanguage(): Language | null {
   const saved = localStorage.getItem(STORAGE_KEY)
-  return isLanguage(saved) ? saved : DEFAULT_LANGUAGE
+  return isLanguage(saved) ? saved : null
 }
 
 // При каждой смене языка: запоминаем выбор и обновляем <html lang="...">

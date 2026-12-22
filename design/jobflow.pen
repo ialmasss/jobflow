@@ -27512,6 +27512,1077 @@
               ]
             }
           ]
+        },
+        {
+          "type": "frame",
+          "id": "B7P7EQ",
+          "x": 1410,
+          "y": 7400,
+          "name": "S11 Профиль — mobile · гость",
+          "width": 390,
+          "height": 844,
+          "fill": "$bg-soft",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "id": "aGkxu",
+              "type": "ref",
+              "ref": "gcVU9",
+              "name": "Status Bar"
+            },
+            {
+              "type": "frame",
+              "id": "OutBv",
+              "name": "Header",
+              "width": "fill_container",
+              "height": 52,
+              "padding": [
+                0,
+                8,
+                0,
+                16
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "Q1lle",
+                  "name": "Page Title",
+                  "fill": "$text",
+                  "fontFamily": "$font",
+                  "fontSize": 24,
+                  "fontWeight": "700",
+                  "content": "Профиль"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "blgql",
+              "name": "Content",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": [
+                8,
+                16,
+                24,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "p2J9IA",
+                  "name": "Guest Card",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "fill": "$bg",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": [
+                    24,
+                    20,
+                    20,
+                    20
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "Zl8VW",
+                      "name": "Guest Icon Circle",
+                      "width": 64,
+                      "height": 64,
+                      "fill": "$accent-soft",
+                      "cornerRadius": 32,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "Mjs6B",
+                          "name": "Guest Icon",
+                          "width": 28,
+                          "height": 28,
+                          "library": "lucide",
+                          "icon": "user",
+                          "fill": "$accent"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "id8qf",
+                      "name": "Guest Title",
+                      "width": "fill_container",
+                      "fill": "$text",
+                      "fontFamily": "$font",
+                      "fontSize": 18,
+                      "fontWeight": "700",
+                      "textAlign": "center",
+                      "content": "Вы не вошли",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "VbhDa",
+                      "name": "Guest Text",
+                      "width": "fill_container",
+                      "fill": "$text-muted",
+                      "fontFamily": "$font",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.45,
+                      "textAlign": "center",
+                      "content": "Войдите, чтобы сохранять вакансии, вести трекер откликов и собирать резюме с ИИ.",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "DUGPp",
+                      "name": "Spacer",
+                      "width": "fill_container",
+                      "height": 2
+                    },
+                    {
+                      "id": "iykrN",
+                      "type": "ref",
+                      "ref": "GrubW",
+                      "variant": {
+                        "kind": "primary"
+                      },
+                      "name": "Login Button",
+                      "width": "fill_container",
+                      "descendants": {
+                        "yXz47": {
+                          "content": "Войти"
+                        }
+                      }
+                    },
+                    {
+                      "id": "wa6rI",
+                      "type": "ref",
+                      "ref": "GrubW",
+                      "variant": {
+                        "kind": "outline"
+                      },
+                      "name": "Register Button",
+                      "width": "fill_container",
+                      "descendants": {
+                        "C00hb": {
+                          "content": "Зарегистрироваться"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "lcAZd",
+                  "name": "Settings Card",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "fill": "$bg",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "lefuf",
+                      "name": "Card Title",
+                      "fill": "$text",
+                      "fontFamily": "$font",
+                      "fontSize": 16,
+                      "fontWeight": "600",
+                      "content": "Язык интерфейса"
+                    },
+                    {
+                      "id": "cGsqx",
+                      "type": "ref",
+                      "ref": "t6ByEc",
+                      "variant": {
+                        "active": "ru"
+                      },
+                      "name": "Language Switch"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ZKEiI",
+                      "name": "Language Hint",
+                      "width": "fill_container",
+                      "fill": "$text-muted",
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fontWeight": "normal",
+                      "content": "Выбор сохранится на этом устройстве",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "XzZeI",
+                      "name": "Divider",
+                      "width": "fill_container",
+                      "height": 1,
+                      "fill": "$line"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "fpO60",
+                      "name": "Theme Row",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "CdRBq",
+                          "name": "Theme Icon",
+                          "width": 20,
+                          "height": 20,
+                          "library": "lucide",
+                          "icon": "moon",
+                          "fill": "$text-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Tf10s",
+                          "name": "Theme Label",
+                          "width": "fill_container",
+                          "fill": "$text",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "normal",
+                          "content": "Тёмная тема",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "id": "Gzd1M",
+                          "type": "ref",
+                          "ref": "uDL6j",
+                          "variant": {
+                            "state": "off"
+                          },
+                          "name": "Theme Switch"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "RDhg8",
+              "type": "ref",
+              "ref": "wSIlZ",
+              "name": "Bottom Nav",
+              "width": "fill_container",
+              "variant": {
+                "active": "profile"
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "AWKVR",
+          "x": 1880,
+          "y": 7400,
+          "name": "S11 Профиль — mobile · гость · KZ",
+          "width": 390,
+          "height": 844,
+          "fill": "$bg-soft",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "id": "Q8i19f",
+              "type": "ref",
+              "ref": "gcVU9",
+              "name": "Status Bar"
+            },
+            {
+              "type": "frame",
+              "id": "P98pou",
+              "name": "Header",
+              "width": "fill_container",
+              "height": 52,
+              "padding": [
+                0,
+                8,
+                0,
+                16
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "PNQ9l",
+                  "name": "Page Title",
+                  "fill": "$text",
+                  "fontFamily": "$font",
+                  "fontSize": 24,
+                  "fontWeight": "700",
+                  "content": "Профиль"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "xwoKr",
+              "name": "Content",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": [
+                8,
+                16,
+                24,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "zdmFf",
+                  "name": "Guest Card",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "fill": "$bg",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": [
+                    24,
+                    20,
+                    20,
+                    20
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "ycxzu",
+                      "name": "Guest Icon Circle",
+                      "width": 64,
+                      "height": 64,
+                      "fill": "$accent-soft",
+                      "cornerRadius": 32,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "tGnQY",
+                          "name": "Guest Icon",
+                          "width": 28,
+                          "height": 28,
+                          "library": "lucide",
+                          "icon": "user",
+                          "fill": "$accent"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "uv5ZR",
+                      "name": "Guest Title",
+                      "width": "fill_container",
+                      "fill": "$text",
+                      "fontFamily": "$font",
+                      "fontSize": 18,
+                      "fontWeight": "700",
+                      "textAlign": "center",
+                      "content": "Сіз кірмедіңіз",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "i2dAUT",
+                      "name": "Guest Text",
+                      "width": "fill_container",
+                      "fill": "$text-muted",
+                      "fontFamily": "$font",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.45,
+                      "textAlign": "center",
+                      "content": "Бос орындарды сақтау, өтініштер трекерін жүргізу және ЖИ-түйіндеме жасау үшін кіріңіз.",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "RAD9X",
+                      "name": "Spacer",
+                      "width": "fill_container",
+                      "height": 2
+                    },
+                    {
+                      "id": "E6mPt",
+                      "type": "ref",
+                      "ref": "GrubW",
+                      "variant": {
+                        "kind": "primary"
+                      },
+                      "name": "Login Button",
+                      "width": "fill_container",
+                      "descendants": {
+                        "yXz47": {
+                          "content": "Кіру"
+                        }
+                      }
+                    },
+                    {
+                      "id": "yX6zs",
+                      "type": "ref",
+                      "ref": "GrubW",
+                      "variant": {
+                        "kind": "outline"
+                      },
+                      "name": "Register Button",
+                      "width": "fill_container",
+                      "descendants": {
+                        "C00hb": {
+                          "content": "Тіркелу"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "ck4ZZ",
+                  "name": "Settings Card",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "fill": "$bg",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "nVORz",
+                      "name": "Card Title",
+                      "fill": "$text",
+                      "fontFamily": "$font",
+                      "fontSize": 16,
+                      "fontWeight": "600",
+                      "content": "Интерфейс тілі"
+                    },
+                    {
+                      "id": "EM7zQ",
+                      "type": "ref",
+                      "ref": "t6ByEc",
+                      "variant": {
+                        "active": "kz"
+                      },
+                      "name": "Language Switch"
+                    },
+                    {
+                      "type": "text",
+                      "id": "ORg7Y",
+                      "name": "Language Hint",
+                      "width": "fill_container",
+                      "fill": "$text-muted",
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fontWeight": "normal",
+                      "content": "Таңдау осы құрылғыда сақталады",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "GeKNX",
+                      "name": "Divider",
+                      "width": "fill_container",
+                      "height": 1,
+                      "fill": "$line"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "CrnIP",
+                      "name": "Theme Row",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "b5xX6",
+                          "name": "Theme Icon",
+                          "width": 20,
+                          "height": 20,
+                          "library": "lucide",
+                          "icon": "moon",
+                          "fill": "$text-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "H8MDd",
+                          "name": "Theme Label",
+                          "width": "fill_container",
+                          "fill": "$text",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "normal",
+                          "content": "Қараңғы тема",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "id": "UUSWO",
+                          "type": "ref",
+                          "ref": "uDL6j",
+                          "variant": {
+                            "state": "off"
+                          },
+                          "name": "Theme Switch"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "w7VmPb",
+              "type": "ref",
+              "ref": "wSIlZ",
+              "name": "Bottom Nav",
+              "width": "fill_container",
+              "variant": {
+                "active": "profile"
+              },
+              "descendants": {
+                "R98Uw": {
+                  "content": "Басты бет"
+                },
+                "Bp1cW": {
+                  "content": "Жұмыс"
+                },
+                "jUPiR": {
+                  "content": "Іс-шаралар"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "nASki",
+          "x": 2350,
+          "y": 7400,
+          "name": "S11 гость KZ — проверка 360",
+          "width": 360,
+          "height": 844,
+          "fill": "$bg-soft",
+          "layout": "vertical",
+          "clip": true,
+          "children": [
+            {
+              "id": "aqvyV",
+              "type": "ref",
+              "ref": "gcVU9",
+              "name": "Status Bar"
+            },
+            {
+              "type": "frame",
+              "id": "DI1EY",
+              "name": "Header",
+              "width": "fill_container",
+              "height": 52,
+              "padding": [
+                0,
+                8,
+                0,
+                16
+              ],
+              "justifyContent": "space_between",
+              "alignItems": "center",
+              "children": [
+                {
+                  "type": "text",
+                  "id": "ftvqG",
+                  "name": "Page Title",
+                  "fill": "$text",
+                  "fontFamily": "$font",
+                  "fontSize": 24,
+                  "fontWeight": "700",
+                  "content": "Профиль"
+                }
+              ]
+            },
+            {
+              "type": "frame",
+              "id": "gtnUf",
+              "name": "Content",
+              "width": "fill_container",
+              "height": "fill_container",
+              "layout": "vertical",
+              "gap": 16,
+              "padding": [
+                8,
+                16,
+                24,
+                16
+              ],
+              "children": [
+                {
+                  "type": "frame",
+                  "id": "ex4MW",
+                  "name": "Guest Card",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "fill": "$bg",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 14,
+                  "padding": [
+                    24,
+                    20,
+                    20,
+                    20
+                  ],
+                  "alignItems": "center",
+                  "children": [
+                    {
+                      "type": "frame",
+                      "id": "I2GGb",
+                      "name": "Guest Icon Circle",
+                      "width": 64,
+                      "height": 64,
+                      "fill": "$accent-soft",
+                      "cornerRadius": 32,
+                      "justifyContent": "center",
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "YdGwh",
+                          "name": "Guest Icon",
+                          "width": 28,
+                          "height": 28,
+                          "library": "lucide",
+                          "icon": "user",
+                          "fill": "$accent"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "text",
+                      "id": "P41tw",
+                      "name": "Guest Title",
+                      "width": "fill_container",
+                      "fill": "$text",
+                      "fontFamily": "$font",
+                      "fontSize": 18,
+                      "fontWeight": "700",
+                      "textAlign": "center",
+                      "content": "Сіз кірмедіңіз",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "text",
+                      "id": "kwA2g",
+                      "name": "Guest Text",
+                      "width": "fill_container",
+                      "fill": "$text-muted",
+                      "fontFamily": "$font",
+                      "fontSize": 14,
+                      "fontWeight": "normal",
+                      "lineHeight": 1.45,
+                      "textAlign": "center",
+                      "content": "Бос орындарды сақтау, өтініштер трекерін жүргізу және ЖИ-түйіндеме жасау үшін кіріңіз.",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "U1Qaz",
+                      "name": "Spacer",
+                      "width": "fill_container",
+                      "height": 2
+                    },
+                    {
+                      "id": "thguJ",
+                      "type": "ref",
+                      "ref": "GrubW",
+                      "variant": {
+                        "kind": "primary"
+                      },
+                      "name": "Login Button",
+                      "width": "fill_container",
+                      "descendants": {
+                        "yXz47": {
+                          "content": "Кіру"
+                        }
+                      }
+                    },
+                    {
+                      "id": "a6bwQ2",
+                      "type": "ref",
+                      "ref": "GrubW",
+                      "variant": {
+                        "kind": "outline"
+                      },
+                      "name": "Register Button",
+                      "width": "fill_container",
+                      "descendants": {
+                        "C00hb": {
+                          "content": "Тіркелу"
+                        }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "type": "frame",
+                  "id": "Swyq4",
+                  "name": "Settings Card",
+                  "width": "fill_container",
+                  "stroke": "$line",
+                  "strokeWidth": 1,
+                  "fill": "$bg",
+                  "cornerRadius": 12,
+                  "layout": "vertical",
+                  "gap": 12,
+                  "padding": 20,
+                  "children": [
+                    {
+                      "type": "text",
+                      "id": "dMJDu",
+                      "name": "Card Title",
+                      "fill": "$text",
+                      "fontFamily": "$font",
+                      "fontSize": 16,
+                      "fontWeight": "600",
+                      "content": "Интерфейс тілі"
+                    },
+                    {
+                      "id": "G3Gn7Z",
+                      "type": "ref",
+                      "ref": "t6ByEc",
+                      "variant": {
+                        "active": "kz"
+                      },
+                      "name": "Language Switch"
+                    },
+                    {
+                      "type": "text",
+                      "id": "toH5Z",
+                      "name": "Language Hint",
+                      "width": "fill_container",
+                      "fill": "$text-muted",
+                      "fontFamily": "$font",
+                      "fontSize": 13,
+                      "fontWeight": "normal",
+                      "content": "Таңдау осы құрылғыда сақталады",
+                      "textGrowth": "fixed-width"
+                    },
+                    {
+                      "type": "rectangle",
+                      "id": "EcjCz",
+                      "name": "Divider",
+                      "width": "fill_container",
+                      "height": 1,
+                      "fill": "$line"
+                    },
+                    {
+                      "type": "frame",
+                      "id": "rYhKM",
+                      "name": "Theme Row",
+                      "width": "fill_container",
+                      "gap": 12,
+                      "alignItems": "center",
+                      "children": [
+                        {
+                          "type": "icon",
+                          "id": "lLA4r",
+                          "name": "Theme Icon",
+                          "width": 20,
+                          "height": 20,
+                          "library": "lucide",
+                          "icon": "moon",
+                          "fill": "$text-muted"
+                        },
+                        {
+                          "type": "text",
+                          "id": "Ehhek",
+                          "name": "Theme Label",
+                          "width": "fill_container",
+                          "fill": "$text",
+                          "fontFamily": "$font",
+                          "fontSize": 15,
+                          "fontWeight": "normal",
+                          "content": "Қараңғы тема",
+                          "textGrowth": "fixed-width"
+                        },
+                        {
+                          "id": "IdaHg",
+                          "type": "ref",
+                          "ref": "uDL6j",
+                          "variant": {
+                            "state": "off"
+                          },
+                          "name": "Theme Switch"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "PucHn",
+              "type": "ref",
+              "ref": "wSIlZ",
+              "name": "Bottom Nav",
+              "width": "fill_container",
+              "variant": {
+                "active": "profile"
+              },
+              "descendants": {
+                "R98Uw": {
+                  "content": "Басты бет"
+                },
+                "Bp1cW": {
+                  "content": "Жұмыс"
+                },
+                "jUPiR": {
+                  "content": "Іс-шаралар"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "type": "frame",
+          "id": "wzNhq",
+          "x": 2820,
+          "y": 7400,
+          "name": "BUG-010 — нижнее меню KZ, 360 px",
+          "width": 440,
+          "stroke": "$line",
+          "strokeWidth": 1,
+          "fill": "$bg",
+          "cornerRadius": 12,
+          "layout": "vertical",
+          "gap": 14,
+          "padding": 24,
+          "children": [
+            {
+              "type": "text",
+              "id": "PyqZg",
+              "name": "Title",
+              "width": "fill_container",
+              "fill": "$text",
+              "fontFamily": "$font",
+              "fontSize": 16,
+              "fontWeight": "700",
+              "content": "BUG-010: подпись «Вакансии» в нижнем меню (KZ)",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "text",
+              "id": "jBxCE",
+              "name": "Caption",
+              "width": "fill_container",
+              "fill": "$error",
+              "fontFamily": "$font",
+              "fontSize": 13,
+              "fontWeight": "600",
+              "content": "А. «Бос орындар» — сейчас во фронтенде, 360 px",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "D93e12",
+              "name": "Nav Box",
+              "width": 360,
+              "stroke": "$line",
+              "strokeWidth": 1,
+              "clip": true,
+              "children": [
+                {
+                  "id": "IWN8j",
+                  "type": "ref",
+                  "ref": "wSIlZ",
+                  "variant": {
+                    "active": "vacancies"
+                  },
+                  "name": "Bottom Nav",
+                  "width": 360,
+                  "descendants": {
+                    "CdyKN": {
+                      "content": "Басты бет"
+                    },
+                    "ODLST": {
+                      "content": "Бос орындар"
+                    },
+                    "DbZTJ": {
+                      "content": "Іс-шаралар"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "MPTG0",
+              "name": "Caption",
+              "width": "fill_container",
+              "fill": "$success",
+              "fontFamily": "$font",
+              "fontSize": 13,
+              "fontWeight": "600",
+              "content": "Б. «Жұмыс» — рекомендую, 360 px",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "N8hGf",
+              "name": "Nav Box",
+              "width": 360,
+              "stroke": "$line",
+              "strokeWidth": 1,
+              "clip": true,
+              "children": [
+                {
+                  "id": "m93VX",
+                  "type": "ref",
+                  "ref": "wSIlZ",
+                  "variant": {
+                    "active": "vacancies"
+                  },
+                  "name": "Bottom Nav",
+                  "width": 360,
+                  "descendants": {
+                    "CdyKN": {
+                      "content": "Басты бет"
+                    },
+                    "ODLST": {
+                      "content": "Жұмыс"
+                    },
+                    "DbZTJ": {
+                      "content": "Іс-шаралар"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "rKjYf",
+              "name": "Caption",
+              "width": "fill_container",
+              "fill": "$success",
+              "fontFamily": "$font",
+              "fontSize": 13,
+              "fontWeight": "600",
+              "content": "Б. «Жұмыс» на 320 px (самый узкий телефон)",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "N3QLz",
+              "name": "Nav Box",
+              "width": 320,
+              "stroke": "$line",
+              "strokeWidth": 1,
+              "clip": true,
+              "children": [
+                {
+                  "id": "bAVvc",
+                  "type": "ref",
+                  "ref": "wSIlZ",
+                  "variant": {
+                    "active": "vacancies"
+                  },
+                  "name": "Bottom Nav",
+                  "width": 320,
+                  "descendants": {
+                    "CdyKN": {
+                      "content": "Басты бет"
+                    },
+                    "ODLST": {
+                      "content": "Жұмыс"
+                    },
+                    "DbZTJ": {
+                      "content": "Іс-шаралар"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "WiAXt",
+              "name": "Caption",
+              "width": "fill_container",
+              "fill": "$text-muted",
+              "fontFamily": "$font",
+              "fontSize": 13,
+              "fontWeight": "600",
+              "content": "В. «Вакансия» — запасной вариант, 360 px",
+              "textGrowth": "fixed-width"
+            },
+            {
+              "type": "frame",
+              "id": "gdshK",
+              "name": "Nav Box",
+              "width": 360,
+              "stroke": "$line",
+              "strokeWidth": 1,
+              "clip": true,
+              "children": [
+                {
+                  "id": "pCoKS",
+                  "type": "ref",
+                  "ref": "wSIlZ",
+                  "variant": {
+                    "active": "vacancies"
+                  },
+                  "name": "Bottom Nav",
+                  "width": 360,
+                  "descendants": {
+                    "CdyKN": {
+                      "content": "Басты бет"
+                    },
+                    "ODLST": {
+                      "content": "Вакансия"
+                    },
+                    "DbZTJ": {
+                      "content": "Іс-шаралар"
+                    }
+                  }
+                }
+              ]
+            },
+            {
+              "type": "text",
+              "id": "mGuf3",
+              "name": "Note",
+              "width": "fill_container",
+              "fill": "$text-muted",
+              "fontFamily": "$font",
+              "fontSize": 13,
+              "fontWeight": "normal",
+              "lineHeight": 1.45,
+              "content": "Заголовок страницы остаётся «Бос орындар» — меняется только короткая подпись в меню (отдельный ключ перевода, напр. nav.vacanciesShort).",
+              "textGrowth": "fixed-width"
+            }
+          ]
         }
       ]
     },

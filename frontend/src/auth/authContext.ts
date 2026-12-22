@@ -7,6 +7,7 @@ export type AuthApi = {
   login: (body: LoginRequest) => Promise<void>
   register: (body: RegisterRequest) => Promise<void>
   logout: () => void
+  updateUsername: (username: string) => void // после сохранения профиля — новое имя в шапке
 }
 
 export const AuthContext = createContext<AuthApi | null>(null)

@@ -1,0 +1,335 @@
+/* ================= Mobile (S11 mobile) ================= */
+.page {
+  min-height: calc(100dvh - var(--bottom-nav-height));
+  background: var(--bg-soft);
+}
+
+.inner {
+  padding: 16px 16px 24px;
+}
+
+.mobileHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: 26px;
+}
+
+.editLink {
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+.cardTitle {
+  font-size: 17px;
+}
+
+.cardHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.identity {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.avatar {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.who {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.name {
+  font-size: 22px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.email {
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-overflow: ellipsis;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.city {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* «Заполните профиль» */
+.fill {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--accent-soft);
+}
+
+.fillTitle {
+  font-size: 15px;
+}
+
+.fillText {
+  margin-bottom: 8px;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  list-style: none;
+}
+
+.rows > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.linkRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+}
+
+.rowIcon {
+  display: inline-flex;
+  flex-shrink: 0;
+  color: var(--text);
+}
+
+.rowText {
+  flex: 1;
+  min-width: 0;
+}
+
+.rowName {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.rowLink {
+  display: block;
+  overflow: hidden;
+  color: var(--accent);
+  font-size: 13px;
+  text-decoration: none;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rowLink:hover {
+  text-decoration: underline;
+}
+
+.rowMuted {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.rowOpen {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+
+.rowOpen:hover {
+  background: var(--bg-soft);
+  color: var(--accent);
+}
+
+/* Меню профиля */
+.menuItem {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  min-height: 52px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 16px;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.menuItem:hover .menuText {
+  color: var(--accent);
+}
+
+.menuText {
+  flex: 1;
+}
+
+.chevron {
+  color: var(--text-muted);
+}
+
+.logout,
+.logout:hover .menuText {
+  color: var(--error);
+}
+
+/* ================= Desktop (S11 desktop) ================= */
+@media (min-width: 1024px) {
+  .page {
+    min-height: calc(100dvh - 64px);
+  }
+
+  .inner {
+    max-width: 1248px;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: 360px minmax(0, 1fr);
+    align-items: start;
+    gap: 24px;
+  }
+
+  .desktopHead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .title {
+    font-size: 30px;
+  }
+
+  .card {
+    padding: 16px 16px;
+  }
+}
+
+/* ---------- Гость на телефоне (макет D7) ---------- */
+.guest {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.guestCard {
+  align-items: center;
+  gap: 14px;
+  padding: 24px 20px 20px;
+  text-align: center;
+}
+
+.guestIcon {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.guestTitle {
+  font-size: 18px;
+}
+
+.guestText {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.guestActions {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  gap: 14px;
+  margin-top: 2px;
+}
+
+.guestSettings {
+  padding: 20px;
+}
+
+.guestHint {
+  color: var(--text-muted);
+  font-size: 13px;
+}

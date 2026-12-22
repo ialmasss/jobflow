@@ -1,31 +1,26 @@
 import { useEffect, useState } from 'react'
+import type { CityCount } from '../../api/vacancies'
 import { useTranslation } from 'react-i18next'
 import { Checkbox } from '../../components/ui/Checkbox'
 import { Switch } from '../../components/ui/Switch'
 import { toLocale } from '../../lib/format'
-import { EXPERIENCES, SOURCES, SOURCE_NAMES, activeFilters, clearFilters, type VacancyFilters } from './filters'
+import { CityChecklist } from './CityChecklist'
+import { EXPERIENCES, SOURCES, SOURCE_NAMES, activeFilters, clearFilters, toggle, type VacancyFilters } from './filters'
 import styles from './VacanciesPage.module.css'
 
 type Props = {
   filters: VacancyFilters
-  cities: string[]
+  cities: CityCount[]
   onChange: (filters: VacancyFilters) => void
 }
 
-const VISIBLE_CITIES = 5
-
 // Desktop: панель фильтров слева (S05 desktop → Filters Panel). Изменения применяются сразу.
-// Город и опыт — пока по одному значению: галочка как в дизайне, но новый выбор заменяет старый
-// (API принимает одно значение; просьба бэкенду — docs/requests.md R2).
+// Городов и уровней опыта можно отметить несколько — подходит любой из них (B9).
 export function FiltersPanel({ filters, cities, onChange }: Props) {
   const { t, i18n } = useTranslation()
-  const [allCities, setAllCities] = useState(false)
   const hasActive = activeFilters(filters, t, i18n.resolvedLanguage).length > 0
   const set = (patch: Partial<VacancyFilters>) => onChange({ ...filters, ...patch })
 
-  // Выбранный город всегда виден, даже если он не в первых пяти
-  const shownCities = allCities ? [...cities] : cities.slice(0, VISIBLE_CITIES)
-  if (filters.city && !shownCities.includes(filters.city)) shownCities.push(filters.city)
 
   return (
     <aside className={styles.panel} aria-labelledby="filters-title">
@@ -38,24 +33,13 @@ export function FiltersPanel({ filters, cities, onChange }: Props) {
         </button>
       </div>
 
-      {cities.length > 0 && (
-        <fieldset className={styles.group}>
-          <legend className={styles.groupTitle}>{t('filters.city')}</legend>
-          {shownCities.map((city) => (
-            <Checkbox
-              key={city}
-              label={city}
-              checked={filters.city === city}
-              onChange={() => set({ city: filters.city === city ? null : city })}
-            />
-          ))}
-          {cities.length > VISIBLE_CITIES && (
-            <button type="button" className={styles.linkButton} onClick={() => setAllCities((v) => !v)} aria-expanded={allCities}>
-              {allCities ? t('filters.fewerCities') : t('filters.allCities')}
-            </button>
-          )}
-        </fieldset>
-      )}
+      <CityChecklist
+        cities={cities}
+        selected={filters.city}
+        onToggle={(city) => set({ city: toggle(filters.city, city) })}
+        groupClassName={styles.group}
+        titleClassName={styles.groupTitle}
+      />
 
       <fieldset className={styles.group}>
         <legend className={styles.groupTitle}>{t('filters.format')}</legend>
@@ -68,8 +52,8 @@ export function FiltersPanel({ filters, cities, onChange }: Props) {
           <Checkbox
             key={value}
             label={t(`vacancy.experience.${value}`)}
-            checked={filters.experience === value}
-            onChange={() => set({ experience: filters.experience === value ? null : value })}
+            checked={filters.experience.includes(value)}
+            onChange={() => set({ experience: toggle(filters.experience, value) })}
           />
         ))}
       </fieldset>

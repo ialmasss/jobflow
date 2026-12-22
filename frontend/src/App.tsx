@@ -1,7 +1,7 @@
 import { lazy, Suspense } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { AppLayout } from './components/layout/AppLayout'
-import { HomePage } from './pages/HomePage'
+import { HomePage } from './pages/home/HomePage'
 import { RegisterPage } from './pages/auth/RegisterPage'
 import { LoginPage } from './pages/auth/LoginPage'
 import { RequireAuth } from './auth/RequireAuth'
@@ -11,7 +11,10 @@ import { TrackerPage } from './pages/tracker/TrackerPage'
 import { ApplicationFormPage } from './pages/tracker/ApplicationFormPage'
 import { ResumeBuilderPage } from './pages/ResumeBuilderPage'
 import { ResumeResultPage } from './pages/ResumeResultPage'
-import { ProfilePage } from './pages/ProfilePage'
+import { ProfileRoute } from './pages/profile/ProfileRoute'
+import { ProfileEditPage } from './pages/profile/ProfileEditPage'
+import { FavoritesPage } from './pages/FavoritesPage'
+import { SettingsPage } from './pages/SettingsPage'
 import { EventsPage } from './pages/EventsPage'
 import { InternshipsPage } from './pages/InternshipsPage'
 import { UniversitiesPage } from './pages/UniversitiesPage'
@@ -43,7 +46,13 @@ export default function App() {
           </Route>
           <Route path={paths.resume} element={<RequireAuth><ResumeBuilderPage /></RequireAuth>} />
           <Route path={paths.resumeResult} element={<RequireAuth><ResumeResultPage /></RequireAuth>} />
-          <Route path={paths.profile} element={<RequireAuth><ProfilePage /></RequireAuth>} />
+          {/* Редактирование профиля вложено в S11 так же, как форма S08 в трекер.
+              Гость на телефоне видит S11 «Вы не вошли» + выбор языка (D7), см. ProfileRoute */}
+          <Route path={paths.profile} element={<ProfileRoute />}>
+            <Route path="edit" element={<ProfileEditPage />} />
+          </Route>
+          <Route path={paths.favorites} element={<RequireAuth><FavoritesPage /></RequireAuth>} />
+          <Route path={paths.settings} element={<RequireAuth><SettingsPage /></RequireAuth>} />
 
           {/* P1 / P2 — заглушки */}
           <Route path={paths.internships} element={<InternshipsPage />} />

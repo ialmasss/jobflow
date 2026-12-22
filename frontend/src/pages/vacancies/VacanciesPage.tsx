@@ -3,7 +3,7 @@ import { useSearchParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
 import { SlidersHorizontal, X } from 'lucide-react'
 import { isAbortError } from '../../api/client'
-import { vacanciesApi } from '../../api/vacancies'
+import { vacanciesApi, type CityCount } from '../../api/vacancies'
 import { Button } from '../../components/ui/Button'
 import { DropdownChip, FilterChip } from '../../components/ui/Chip'
 import { SearchBar } from '../../components/ui/SearchBar'
@@ -20,6 +20,7 @@ import {
   readFilters,
   salaryLabel,
   toQuery,
+  listLabel,
   withoutFilter,
   writeFilters,
   type VacancyFilters,
@@ -151,12 +152,12 @@ export function VacanciesPage() {
             {active.length > 0 && (
               <ul className={styles.activeChips}>
                 {active.map((filter) => (
-                  <li key={filter.key}>
+                  <li key={`${filter.key}:${filter.value ?? ""}`}>
                     <button
                       type="button"
                       className={styles.activeChip}
                       aria-label={t('filters.removeFilter', { name: filter.label })}
-                      onClick={() => apply(withoutFilter(filters, filter.key))}
+                      onClick={() => apply(withoutFilter(filters, filter))}
                     >
                       {filter.label}
                       <X size={14} aria-hidden />
@@ -189,12 +190,15 @@ export function VacanciesPage() {
             {active.length > 0 ? t('filters.withCount', { count: active.length }) : t('filters.title')}
           </button>
           {cities.length > 0 && (
-            <DropdownChip active={!!filters.city} onClick={() => setSheetOpen(true)}>
-              {filters.city ?? t('filters.city')}
+            <DropdownChip active={filters.city.length > 0} onClick={() => setSheetOpen(true)}>
+              {listLabel(filters.city, t('filters.city'))}
             </DropdownChip>
           )}
-          <DropdownChip active={!!filters.experience} onClick={() => setSheetOpen(true)}>
-            {filters.experience ? t(`vacancy.experience.${filters.experience}`) : t('filters.experience')}
+          <DropdownChip active={filters.experience.length > 0} onClick={() => setSheetOpen(true)}>
+            {listLabel(
+              filters.experience.map((e) => t(`vacancy.experience.${e}`)),
+              t('filters.experience'),
+            )}
           </DropdownChip>
           <DropdownChip active={!!filters.salaryFrom} onClick={() => setSheetOpen(true)}>
             {filters.salaryFrom ? salaryLabel(filters.salaryFrom, t, lang) : t('filters.salary')}
@@ -266,13 +270,13 @@ function SearchForm({
   )
 }
 
-// Список городов для фильтра (GET /api/vacancies/cities). Ошибка не страшна — фильтр города просто не покажем.
-function useCities(): string[] {
-  const [cities, setCities] = useState<string[]>([])
+// Города с числом вакансий (GET /api/vacancies/cities/counts). Ошибка не страшна — фильтр города просто не покажем.
+function useCities(): CityCount[] {
+  const [cities, setCities] = useState<CityCount[]>([])
   useEffect(() => {
     const controller = new AbortController()
     vacanciesApi
-      .cities(controller.signal)
+      .cityCounts(controller.signal)
       .then(setCities)
       .catch((error) => {
         if (!isAbortError(error)) setCities([])

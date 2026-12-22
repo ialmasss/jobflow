@@ -12,8 +12,8 @@ export function FilterChip({ selected = false, children, className, ...rest }: F
   return (
     <button
       type="button"
+      aria-pressed={selected} // можно заменить, например role="radio" + aria-checked (уровень в профиле)
       {...rest}
-      aria-pressed={selected}
       className={[styles.chip, selected && styles.on, className].filter(Boolean).join(' ')}
     >
       {children}

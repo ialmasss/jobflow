@@ -65,13 +65,14 @@
   font-weight: 700;
 }
 
+/* Длинные подписи («собеседований», BUG-010) переносятся на вторую строку, а не обрезаются */
 .statLabel {
-  overflow: hidden;
   max-width: 100%;
   color: var(--text-muted);
   font-size: 13px;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }
 
 .accentValue {

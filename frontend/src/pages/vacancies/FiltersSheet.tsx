@@ -4,16 +4,17 @@ import { BottomSheet } from '../../components/ui/BottomSheet'
 import { Button } from '../../components/ui/Button'
 import { Checkbox } from '../../components/ui/Checkbox'
 import { SalarySlider } from '../../components/ui/SalarySlider'
-import { Select } from '../../components/ui/Select'
 import { Switch } from '../../components/ui/Switch'
-import { EXPERIENCES, clearFilters, toQuery, type VacancyFilters } from './filters'
+import type { CityCount } from '../../api/vacancies'
+import { CityChecklist } from './CityChecklist'
+import { EXPERIENCES, clearFilters, toQuery, toggle, type VacancyFilters } from './filters'
 import { useVacancyCount } from './useVacancySearch'
 import styles from './VacanciesPage.module.css'
 
 type Props = {
   open: boolean
   filters: VacancyFilters
-  cities: string[]
+  cities: CityCount[]
   onClose: () => void
   onApply: (filters: VacancyFilters) => void
 }
@@ -50,23 +51,21 @@ export function FiltersSheet({ open, filters, cities, onClose, onApply }: Props)
         </Button>
       }
     >
-      {cities.length > 0 && (
-        <Select
-          label={t('filters.city')}
-          placeholder={t('filters.anyCity')}
-          options={[{ value: '', label: t('filters.anyCity') }, ...cities.map((c) => ({ value: c, label: c }))]}
-          value={draft.city ?? ''}
-          onChange={(city) => set({ city: city || null })}
-        />
-      )}
+      <CityChecklist
+        cities={cities}
+        selected={draft.city}
+        onToggle={(city) => set({ city: toggle(draft.city, city) })}
+        groupClassName={styles.sheetGroup}
+        titleClassName={styles.sheetGroupTitle}
+      />
       <fieldset className={styles.sheetGroup}>
         <legend className={styles.sheetGroupTitle}>{t('filters.experience')}</legend>
         {EXPERIENCES.map((value) => (
           <Checkbox
             key={value}
             label={t(`vacancy.experience.${value}`)}
-            checked={draft.experience === value}
-            onChange={() => set({ experience: draft.experience === value ? null : value })}
+            checked={draft.experience.includes(value)}
+            onChange={() => set({ experience: toggle(draft.experience, value) })}
           />
         ))}
       </fieldset>

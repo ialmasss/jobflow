@@ -10,6 +10,7 @@ type Props = {
 }
 
 // Дизайн: Bottom Nav — 5 вкладок на телефоне: Главная · Вакансии · События · Трекер · Профиль.
+// Подпись «Вакансии» — короткая (KZ «Жұмыс»: «Бос орындар» не влезает на 360 px, BUG-010).
 // Активная вкладка — синяя (react-router сам ставит aria-current="page").
 export function BottomNav({ demo = false }: Props) {
   const { t } = useTranslation()
@@ -23,7 +24,7 @@ export function BottomNav({ demo = false }: Props) {
 
   const tabs = [
     { to: paths.home, label: t('nav.home'), Icon: House },
-    { to: paths.vacancies, label: t('nav.vacancies'), Icon: Briefcase },
+    { to: paths.vacancies, label: t('nav.vacanciesShort'), Icon: Briefcase },
     { to: paths.events, label: t('nav.events'), Icon: Calendar },
     { to: paths.tracker, label: t('nav.tracker'), Icon: Kanban },
     { to: paths.profile, label: t('nav.profile'), Icon: User },

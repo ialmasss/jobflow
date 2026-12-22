@@ -1,12 +1,12 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { useNavigate, useParams } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import { ExternalLink, Trash2, X } from 'lucide-react'
+import { ExternalLink } from 'lucide-react'
 import { APPLICATION_STATUSES, applicationsApi } from '../../api/applications'
 import { ApiError, isAbortError } from '../../api/client'
 import type { Application } from '../../api/types'
 import { Button } from '../../components/ui/Button'
-import { IconButton } from '../../components/ui/IconButton'
+import { FormFrame } from '../../components/ui/FormFrame'
 import { Modal } from '../../components/ui/Modal'
 import { Select } from '../../components/ui/Select'
 import { SkeletonBar } from '../../components/ui/Skeleton'
@@ -110,50 +110,9 @@ function ApplicationForm({ id }: { id: string | null }) {
     )
   }
   return (
-    <Frame title={title} onClose={goBack}>
+    <FormFrame title={title} onClose={goBack}>
       {body}
-    </Frame>
-  )
-}
-
-type FrameProps = {
-  title: string
-  onClose: () => void
-  onDelete?: () => void // есть — показываем корзину (только редактирование)
-  footer?: ReactNode
-  children: ReactNode
-}
-
-// Оболочка формы: на телефоне — экран с ✕ / заголовком / корзиной и кнопкой внизу,
-// на компьютере — модальное окно (Esc и клик по фону = ✕).
-function Frame({ title, onClose, onDelete, footer, children }: FrameProps) {
-  const { t } = useTranslation()
-  const isDesktop = useMediaQuery(DESKTOP)
-  const deleteButton = onDelete && (
-    <IconButton label={t('common.delete')} onClick={onDelete} className={styles.trash}>
-      <Trash2 size={22} aria-hidden />
-    </IconButton>
-  )
-
-  if (isDesktop) {
-    return (
-      <Modal open onClose={onClose} title={title} size="lg" headerAction={deleteButton} footer={footer}>
-        <div className={styles.modalBody}>{children}</div>
-      </Modal>
-    )
-  }
-  return (
-    <div className={styles.screen}>
-      <header className={styles.topBar}>
-        <IconButton label={t('common.close')} onClick={onClose}>
-          <X size={24} aria-hidden />
-        </IconButton>
-        <h1 className={styles.title}>{title}</h1>
-        {deleteButton ?? <span className={styles.spacer} />}
-      </header>
-      <div className={styles.content}>{children}</div>
-      {footer && <footer className={styles.bottom}>{footer}</footer>}
-    </div>
+    </FormFrame>
   )
 }
 
@@ -275,7 +234,7 @@ function FormScreen({ app, title }: { app: Application | null; title: string }) 
 
   return (
     <>
-      <Frame title={title} onClose={close} onDelete={app ? () => setDeleteApp(app) : undefined} footer={footer}>
+      <FormFrame title={title} onClose={close} onDelete={app ? () => setDeleteApp(app) : undefined} footer={footer}>
         <form id={FORM_ID} className={styles.form} onSubmit={(e) => void submit(e)} noValidate>
           <p className={styles.requiredNote}>{t('applicationForm.required')}</p>
 
@@ -382,7 +341,7 @@ function FormScreen({ app, title }: { app: Application | null; title: string }) 
             counter={t('applicationForm.counter', { count: values.notes.length, max: NOTES_MAX })}
           />
         </form>
-      </Frame>
+      </FormFrame>
 
       <Modal
         open={leaveOpen}

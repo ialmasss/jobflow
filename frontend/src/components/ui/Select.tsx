@@ -10,10 +10,11 @@ type Props<T extends string> = {
   onChange: (value: T) => void
   placeholder?: string // текст, пока ничего не выбрано
   disabled?: boolean
+  hideLabel?: boolean // подпись только для экранных дикторов (город в поиске S01 desktop)
 }
 
 // Дизайн: Select closed / open — как поле ввода, справа стрелка; открытое — синяя рамка и меню.
-export function Select<T extends string>({ label, options, value, onChange, placeholder, disabled }: Props<T>) {
+export function Select<T extends string>({ label, options, value, onChange, placeholder, disabled, hideLabel }: Props<T>) {
   const id = useId()
   const labelId = `${id}-label`
   const buttonId = `${id}-button`
@@ -27,7 +28,7 @@ export function Select<T extends string>({ label, options, value, onChange, plac
 
   return (
     <div className={styles.select}>
-      <span id={labelId} className={styles.label}>
+      <span id={labelId} className={hideLabel ? 'visually-hidden' : styles.label}>
         {label}
       </span>
       <div className={styles.anchor}>

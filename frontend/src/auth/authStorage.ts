@@ -47,6 +47,11 @@ export const authStorage = {
     localStorage.setItem(KEY, JSON.stringify(saved))
     notify()
   },
+  // Имя поменяли в профиле (S11) — обновляем сохранённое, токен тот же
+  updateUsername(username: string) {
+    const saved = read()
+    if (saved) this.save({ ...saved, username })
+  },
   clear() {
     if (localStorage.getItem(KEY) === null) return
     localStorage.removeItem(KEY)

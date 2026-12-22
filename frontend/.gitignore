@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Тесты: отчёты и записи Playwright, покрытие Vitest
+test-results
+playwright-report
+blob-report
+coverage

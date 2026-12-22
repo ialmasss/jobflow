@@ -15,6 +15,19 @@ npm run build    # проверка типов + сборка в dist/
 npm run lint     # линтер (oxlint)
 ```
 
+## Тесты (сами тесты пишет QA)
+```
+npm test             # модульные тесты Vitest: файлы src/**/*.test.ts(x), браузер не нужен
+npm run test:watch   # то же, перезапуск при каждом сохранении
+npm run e2e:install  # один раз: скачать Chromium для Playwright
+npm run e2e          # тесты в браузере: e2e/**/*.test.ts, окно телефона 360×800
+npm run e2e:report   # открыть отчёт последнего прогона
+```
+- Vitest: окружение jsdom, настройка — `src/test/setup.ts` (переводы, matchMedia, `<dialog>`).
+  Отрисовать экран с роутером, входом и тостами: `renderWithProviders(<Page />, { route: '/login', language: 'kk' })` из `src/test/render.tsx`.
+- Playwright: `playwright.config.ts`, адрес http://localhost:5173 (если dev-сервер не запущен — запустит сам).
+  Проект «desktop» (1440×900) запускает только тесты с `@desktop` в названии. Бэкенд для e2e нужно запустить отдельно.
+
 ## Где что лежит
 - `src/App.tsx` — роутинг экранов
 - `src/paths.ts` — адреса страниц
