@@ -3,20 +3,27 @@ package com.almas.jobflow.service;
 import com.almas.jobflow.dto.JobApplicationRequest;
 import com.almas.jobflow.dto.JobApplicationResponse;
 import com.almas.jobflow.dto.StatsResponse;
+import com.almas.jobflow.exception.ConflictException;
+import com.almas.jobflow.exception.FieldValidationException;
 import com.almas.jobflow.exception.ResourceNotFoundException;
 import com.almas.jobflow.model.ApplicationStatus;
 import com.almas.jobflow.model.JobApplication;
 import com.almas.jobflow.model.User;
+import com.almas.jobflow.model.Vacancy;
 import com.almas.jobflow.repository.JobApplicationRepository;
 import com.almas.jobflow.repository.UserRepository;
+import com.almas.jobflow.repository.VacancyRepository;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
-import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
+import java.time.Clock;
+import java.time.Instant;
 import java.time.LocalDate;
+import java.time.ZoneOffset;
 import java.util.List;
 import java.util.Optional;
 
@@ -36,8 +43,18 @@ class JobApplicationServiceTest {
     @Mock
     private UserRepository userRepository;
 
-    @InjectMocks
+    @Mock
+    private VacancyRepository vacancyRepository;
+
     private JobApplicationService service;
+
+    /** 2026-12-19 22:00 UTC — в Казахстане (UTC+5) уже 20 декабря. */
+    private final Clock clock = Clock.fixed(Instant.parse("2026-12-19T22:00:00Z"), ZoneOffset.UTC);
+
+    @BeforeEach
+    void setUp() {
+        service = new JobApplicationService(repository, userRepository, vacancyRepository, clock);
+    }
 
     @Test
     void getByIdReturnsApplicationOfItsOwner() {
@@ -68,7 +85,7 @@ class JobApplicationServiceTest {
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         JobApplicationRequest request = new JobApplicationRequest(
-                "Kaspi", "Java Intern", null, null, LocalDate.of(2026, 11, 20), null, null);
+                "Kaspi", "Java Intern", null, null, LocalDate.of(2026, 11, 20), null, null, null);
 
         JobApplicationResponse response = service.create("alice@test.com", request);
 
@@ -88,12 +105,59 @@ class JobApplicationServiceTest {
                 .thenAnswer(invocation -> invocation.getArgument(0));
 
         JobApplicationRequest request = new JobApplicationRequest(
-                "Kaspi", "Java Junior", null, null, LocalDate.of(2026, 11, 20), null, null);
+                "Kaspi", "Java Junior", null, null, LocalDate.of(2026, 11, 20), null, null, null);
 
         JobApplicationResponse response = service.update("alice@test.com", 1L, request);
 
         assertThat(response.status()).isEqualTo(ApplicationStatus.INTERVIEW);
         assertThat(response.jobTitle()).isEqualTo("Java Junior");
+    }
+
+    @Test
+    void createFromVacancyFillsMissingFieldsAndUsesKazakhstanToday() {
+        User alice = new User();
+        alice.setEmail("alice@test.com");
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(Optional.of(alice));
+        when(vacancyRepository.findById(5L)).thenReturn(Optional.of(sampleVacancy(5L)));
+        when(repository.save(any(JobApplication.class)))
+                .thenAnswer(invocation -> invocation.getArgument(0));
+
+        JobApplicationRequest request = new JobApplicationRequest(
+                null, null, null, null, null, null, null, 5L);
+
+        JobApplicationResponse response = service.create("alice@test.com", request);
+
+        assertThat(response.vacancyId()).isEqualTo(5L);
+        assertThat(response.companyName()).isEqualTo("Kaspi");
+        assertThat(response.jobTitle()).isEqualTo("Java Developer");
+        assertThat(response.jobUrl()).isEqualTo("https://hh.kz/vacancy/5");
+        assertThat(response.appliedDate()).isEqualTo(LocalDate.of(2026, 12, 20));
+    }
+
+    @Test
+    void createFromVacancyAlreadyInTrackerIsConflict() {
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(Optional.of(new User()));
+        when(vacancyRepository.findById(5L)).thenReturn(Optional.of(sampleVacancy(5L)));
+        when(repository.existsByOwnerEmailAndVacancyId("alice@test.com", 5L)).thenReturn(true);
+
+        JobApplicationRequest request = new JobApplicationRequest(
+                null, null, null, null, null, null, null, 5L);
+
+        assertThatThrownBy(() -> service.create("alice@test.com", request))
+                .isInstanceOf(ConflictException.class);
+        verify(repository, never()).save(any(JobApplication.class));
+    }
+
+    @Test
+    void createWithoutVacancyRequiresCompanyTitleAndDate() {
+        when(userRepository.findByEmail("alice@test.com")).thenReturn(Optional.of(new User()));
+
+        JobApplicationRequest request = new JobApplicationRequest(
+                " ", null, null, null, null, null, null, null);
+
+        assertThatThrownBy(() -> service.create("alice@test.com", request))
+                .isInstanceOfSatisfying(FieldValidationException.class, ex ->
+                        assertThat(ex.getErrors()).containsOnlyKeys("companyName", "jobTitle", "appliedDate"));
     }
 
     @Test
@@ -141,6 +205,15 @@ class JobApplicationServiceTest {
         application.setStatus(ApplicationStatus.APPLIED);
         application.setAppliedDate(LocalDate.of(2026, 11, 20));
         return application;
+    }
+
+    private Vacancy sampleVacancy(Long id) {
+        Vacancy vacancy = new Vacancy();
+        vacancy.setId(id);
+        vacancy.setTitle("Java Developer");
+        vacancy.setCompanyName("Kaspi");
+        vacancy.setUrl("https://hh.kz/vacancy/" + id);
+        return vacancy;
     }
 
     private JobApplicationRepository.StatusCount statusCount(ApplicationStatus status, Long total) {

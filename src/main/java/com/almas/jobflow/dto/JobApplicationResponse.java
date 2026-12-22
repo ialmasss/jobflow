@@ -14,7 +14,8 @@ public record JobApplicationResponse(
         ApplicationStatus status,
         LocalDate appliedDate,
         LocalDateTime interviewDate,
-        String notes
+        String notes,
+        Long vacancyId
 ) {
 
     public static JobApplicationResponse from(JobApplication application) {
@@ -26,7 +27,8 @@ public record JobApplicationResponse(
                 application.getStatus(),
                 application.getAppliedDate(),
                 application.getInterviewDate(),
-                application.getNotes()
+                application.getNotes(),
+                application.getVacancyId()
         );
     }
 }

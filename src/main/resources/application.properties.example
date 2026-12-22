@@ -1,7 +1,30 @@
 spring.application.name=jobflow
-spring.datasource.url=jdbc:postgresql://localhost:5432/jobflow
+spring.datasource.url=jdbc:postgresql://localhost:5433/jobflow
 spring.datasource.username=jobflow
-spring.datasource.password=awfeRVfGajkLNds3K
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.show-sql=true
+spring.datasource.password=change-me
+spring.jpa.hibernate.ddl-auto=validate
+spring.jpa.show-sql=false
 spring.jpa.open-in-view=false
+
+# At least 32 characters, random
+jwt.secret=change-me-to-a-long-random-string-of-32-plus-chars
+jwt.expiration=86400000
+
+# --- CORS: sites allowed to call the API from a browser (comma-separated) ---
+# Default is the local Vite dev server. In production add the Vercel domain;
+# * is allowed for preview builds, e.g. https://jobflow-*.vercel.app
+# jobflow.cors.allowed-origins=http://localhost:5173,https://jobflow.vercel.app
+
+# --- Vacancies (all optional, defaults shown) ---
+# jobflow.vacancies.import-enabled=true
+# jobflow.vacancies.import-on-startup=true
+# jobflow.vacancies.import-cron=0 0 */6 * * *
+# jobflow.vacancies.keep-days=14
+# jobflow.vacancies.remotive.enabled=true
+
+# hh.kz source is off until you set a token from https://dev.hh.ru
+# jobflow.vacancies.hh.token=
+# jobflow.vacancies.hh.user-agent=Jobflow/1.0 (your-email@example.com)
+# jobflow.vacancies.hh.area=40
+# jobflow.vacancies.hh.professional-roles=96,160,124,165
+# jobflow.vacancies.hh.max-pages=5

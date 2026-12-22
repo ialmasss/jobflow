@@ -1,0 +1,87 @@
+.tag {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: var(--radius-badge);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.neutral {
+  background: #f1f5f9;
+  color: var(--text-secondary);
+}
+
+.remote {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.new {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.deadline {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+/* Статусы откликов: 26 px, круглые, с точкой */
+.status {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.APPLIED {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.INTERVIEW {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.OFFER {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.REJECTED {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.source {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: 22px;
+  padding: 0 7px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-badge);
+  background: #f1f5f9;
+  color: #475569;
+  font-size: 12px;
+  font-weight: 600;
+}

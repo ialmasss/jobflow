@@ -1,0 +1,335 @@
+/* ================= Mobile — вариант C «Действия под заголовком» ================= */
+.page {
+  padding-bottom: 32px;
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 6px 0;
+}
+
+.hero {
+  padding: 4px 16px 0;
+}
+
+.heroInner {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.breadcrumb,
+.logo,
+.desktopOnly {
+  display: none;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.headline {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.title {
+  font-size: 24px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.meta {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.salary {
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.noSalary {
+  color: var(--text-muted);
+  font-size: 16px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 6px;
+  padding: 0;
+  list-style: none;
+}
+
+.actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+.content {
+  padding: 16px 16px 0;
+}
+
+.main {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* Плашка про источник */
+.note {
+  display: flex;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.note svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sectionTitle {
+  font-size: 18px;
+}
+
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+  list-style: none;
+}
+
+/* Описание без HTML: абзацы через \n, пункты «• » — сохраняем переносы */
+.description {
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+
+.description p {
+  white-space: pre-line;
+}
+
+.description p + p {
+  margin-top: 12px;
+}
+
+.muted {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.message {
+  padding: 32px 16px;
+}
+
+.skeletonHead {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skeletonInline {
+  display: flex;
+  gap: 8px;
+}
+
+.skeletonActions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* Похожие вакансии (только desktop) */
+.similar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.similarTitle {
+  font-size: 18px;
+}
+
+.similarList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.similarCard {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+.similarCard:hover {
+  border-color: var(--border);
+}
+
+.similarLink {
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Вся карточка кликабельна */
+.similarLink::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+
+.similarMeta {
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.similarSalary {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+/* ================= Desktop — вариант B «Шапка во всю ширину» ================= */
+@media (min-width: 1024px) {
+  .page {
+    padding-bottom: 64px;
+  }
+
+  .topBar,
+  .note {
+    display: none;
+  }
+
+  .hero {
+    padding: 24px 24px 32px;
+    border-bottom: 1px solid var(--line);
+    background: var(--bg-soft);
+  }
+
+  .heroInner {
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 20px;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+
+  .breadcrumb a {
+    color: var(--accent);
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover {
+    text-decoration: underline;
+  }
+
+  .breadcrumb span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .logo,
+  .desktopOnly {
+    display: block;
+  }
+
+  .summary {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .headline {
+    flex: 1;
+  }
+
+  .title {
+    font-size: 32px;
+  }
+
+  .meta {
+    font-size: 16px;
+  }
+
+  .salary {
+    color: var(--accent);
+    font-size: 22px;
+  }
+
+  .tags {
+    margin-top: 8px;
+  }
+
+  .actions {
+    flex-shrink: 0;
+    width: 320px;
+    margin-top: 28px;
+  }
+
+  .content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 64px;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 24px 0;
+  }
+
+  .skeletonActions {
+    width: 320px;
+  }
+
+  .heroInner:has(.skeletonHead) {
+    flex-direction: row;
+    justify-content: space-between;
+  }
+
+  .skeletonHead {
+    flex: 1;
+    max-width: 600px;
+  }
+
+  .message {
+    padding: 64px 24px;
+  }
+}

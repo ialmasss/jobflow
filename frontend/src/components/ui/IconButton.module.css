@@ -1,0 +1,24 @@
+.iconButton {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.iconButton:hover {
+  background: var(--bg-soft);
+}
+
+.iconButton:disabled {
+  background: transparent;
+  color: var(--placeholder);
+  cursor: not-allowed;
+}

@@ -1,0 +1,334 @@
+/* ================= Mobile (S05 mobile, вариант B «Плотный список») ================= */
+.top {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 0 12px;
+  border-bottom: 1px solid var(--line);
+}
+
+.titleRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 16px;
+}
+
+.count {
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: right;
+}
+
+.pad {
+  padding: 0 16px;
+}
+
+/* Чипсы фильтров листаются вбок */
+.chips {
+  display: flex;
+  gap: 8px;
+  padding: 4px 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.chips::-webkit-scrollbar {
+  display: none;
+}
+
+/* Тёмный чипс «Фильтры» */
+.filtersChip {
+  position: relative;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--text);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.filtersChip::after {
+  content: '';
+  position: absolute;
+  inset: -4px 0;
+}
+
+.sortRow {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 8px;
+}
+
+.sortToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  padding: 0 8px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.more {
+  padding: 4px 16px 12px;
+}
+
+.searchRow {
+  display: flex;
+  gap: 12px;
+}
+
+.searchBar {
+  flex: 1;
+}
+
+.sheetGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+.sheetGroupTitle {
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ================= Desktop (S05 desktop, вариант A) ================= */
+.desktop {
+  min-height: calc(100dvh - 65px);
+  background: var(--bg-soft);
+}
+
+.container {
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.searchBand {
+  padding: 28px 0 24px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.searchBand .container {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.desktop .searchBar {
+  height: 52px;
+}
+
+.findButton {
+  min-height: 52px;
+  padding: 0 28px;
+}
+
+.columns {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+/* Панель фильтров */
+.panel {
+  flex-shrink: 0;
+  width: 280px;
+  padding: 16px 20px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 12px;
+}
+
+.panelTitle {
+  font-size: 17px;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  margin: 0;
+  padding: 16px 0;
+  border: none;
+  border-top: 1px solid var(--line);
+}
+
+/* legend в fieldset плохо слушается flex — делаем его обычным блоком */
+.groupTitle {
+  float: left;
+  width: 100%;
+  margin-bottom: 4px;
+  padding: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.linkButton {
+  align-self: flex-start;
+  min-height: 32px;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.linkButton:hover {
+  text-decoration: underline;
+}
+
+.linkButton:disabled {
+  color: var(--placeholder);
+  text-decoration: none;
+  cursor: default;
+}
+
+.salaryInput {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.salaryInput:focus-within {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.salaryInput input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 15px;
+  outline: none;
+}
+
+/* Результаты */
+.results {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.resultsHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.desktop .count {
+  font-size: 15px;
+  text-align: left;
+}
+
+.sortAnchor {
+  position: relative;
+}
+
+.sortButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-control);
+  background: var(--bg);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.sortButton:hover {
+  background: var(--bg-soft);
+}
+
+.activeChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.activeChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 32px;
+  padding: 0 8px 0 12px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.activeChip:hover {
+  background: #dbe4ff;
+}
+
+.desktop .list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.desktop .more {
+  padding: 0;
+}

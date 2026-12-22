@@ -3,11 +3,13 @@ package com.almas.jobflow.service;
 import com.almas.jobflow.dto.AuthResponse;
 import com.almas.jobflow.dto.LoginRequest;
 import com.almas.jobflow.dto.RegisterRequest;
+import com.almas.jobflow.exception.DatabaseErrors;
 import com.almas.jobflow.exception.EmailAlreadyExistsException;
 import com.almas.jobflow.exception.InvalidCredentialsException;
 import com.almas.jobflow.model.User;
 import com.almas.jobflow.repository.UserRepository;
 import com.almas.jobflow.security.JwtUtil;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -35,7 +37,16 @@ public class AuthService {
         user.setEmail(request.email());
         user.setUsername(request.username());
         user.setPassword(passwordEncoder.encode(request.password()));
-        userRepository.save(user);
+        try {
+            userRepository.save(user);
+        } catch (DataIntegrityViolationException ex) {
+            // Двойное нажатие «Зарегистрироваться»: оба запроса прошли проверку existsByEmail выше,
+            // но второй база не пустила из-за уникального email. Это тот же случай «email занят» (BUG-003).
+            if (DatabaseErrors.isViolationOf(ex, "uk_users_email")) {
+                throw new EmailAlreadyExistsException("Email already registered");
+            }
+            throw ex;
+        }
 
         return new AuthResponse(jwtUtil.generateToken(user.getEmail()), user.getEmail(), user.getUsername());
     }

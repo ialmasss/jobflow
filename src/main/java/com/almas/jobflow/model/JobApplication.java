@@ -23,9 +23,14 @@ public class JobApplication {
 
     private String companyName;
 
+    @Column(length = 500)
     private String jobTitle;
 
+    @Column(length = 1000)
     private String jobUrl;
+
+    /** Из какой вакансии создан отклик (может быть null — добавлен вручную или вакансия удалена). */
+    private Long vacancyId;
 
     @Enumerated(EnumType.STRING)
     private ApplicationStatus status;
@@ -74,6 +79,14 @@ public class JobApplication {
 
     public void setJobUrl(String jobUrl) {
         this.jobUrl = jobUrl;
+    }
+
+    public Long getVacancyId() {
+        return vacancyId;
+    }
+
+    public void setVacancyId(Long vacancyId) {
+        this.vacancyId = vacancyId;
     }
 
     public ApplicationStatus getStatus() {

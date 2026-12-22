@@ -1,0 +1,28 @@
+.language {
+  position: relative;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 40px;
+  padding: 0 10px;
+  border: none;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lg {
+  height: 44px;
+  padding: 0 12px;
+}
+
+.button:hover,
+.button[aria-expanded='true'] {
+  background: var(--bg-soft);
+}

@@ -53,7 +53,26 @@ The API is available at `http://127.0.0.1:8080`.
 | PUT | `/api/applications/{id}` | Update an application | 200 |
 | DELETE | `/api/applications/{id}` | Delete an application | 204 |
 
-All `/api/applications` endpoints require the header `Authorization: Bearer <token>`.
+| GET | `/api/vacancies` | Search vacancies (public) | 200 |
+| GET | `/api/vacancies/{id}` | One vacancy with description (public) | 200 |
+| GET | `/api/vacancies/cities` | Cities for the filter (public) | 200 |
+
+All `/api/applications` endpoints require the header `Authorization: Bearer <token>`. Vacancy endpoints are public.
+
+### Vacancy search parameters
+
+`q` (text in title, company and skills), `city`, `remote` (`true`/`false`), `experience` (`NO_EXPERIENCE`, `BETWEEN_1_AND_3`, `BETWEEN_3_AND_6`, `MORE_THAN_6`), `source` (`HH`, `REMOTIVE`), `salaryFrom`, plus `page`, `size` (max 100), `sort` (default `publishedAt,desc`).
+
+Example: `GET /api/vacancies?q=java&remote=true&page=0&size=20`
+
+### Vacancy sources
+
+Vacancies are imported on startup and every 6 hours.
+
+- **Remotive** (remote IT jobs) works out of the box. Jobs link back to Remotive, as its API terms require.
+- **hh.kz** needs an application token: `api.hh.ru` answers 403 without one. Register an app at https://dev.hh.ru and set `jobflow.vacancies.hh.token` and `jobflow.vacancies.hh.user-agent`.
+
+A new source is one class implementing `VacancyProvider`.
 
 Example request body for creating an application:
 
@@ -83,7 +102,6 @@ mvnw.cmd test -Dtest="JwtUtilTest,JobApplicationServiceTest"
 
 ## Roadmap
 
-- Integration tests with Testcontainers
 - Statistics endpoint (applications per status, interview and offer rates)
 - Resume storage and upload
 - AI-based resume-to-vacancy matching and missing-skills suggestions

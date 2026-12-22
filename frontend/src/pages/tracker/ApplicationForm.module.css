@@ -1,0 +1,83 @@
+/* Форма S08. Оболочка (экран / окно) — components/ui/FormFrame */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  color: var(--text);
+}
+
+.requiredNote {
+  margin-bottom: -6px;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.pair {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* Телефон: статус и даты друг под другом на всю ширину — иначе «дд.мм.гггг, --:--»
+   в поле «Собеседование» обрезается (BUG-010). Desktop — три колонки (ниже). */
+.triple {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.status {
+  grid-column: 1 / -1;
+}
+
+.openLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: var(--text-muted);
+}
+
+.openLink:hover {
+  background: var(--bg-soft);
+  color: var(--accent);
+}
+
+.triple input[type='date'],
+.triple input[type='datetime-local'] {
+  min-width: 0;
+}
+
+.skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.skeletonField {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* ================= Desktop — окно 720 px поверх канбана ================= */
+
+@media (min-width: 1024px) {
+  .pair {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .triple {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .status {
+    grid-column: auto;
+  }
+}

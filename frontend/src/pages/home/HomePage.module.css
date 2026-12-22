@@ -1,0 +1,301 @@
+/* ================= Mobile — вариант B «Плитки» ================= */
+.mobile {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 8px 16px 24px;
+  background: var(--bg-soft);
+  min-height: calc(100dvh - var(--bottom-nav-height));
+}
+
+.topBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 -16px -4px;
+  padding: 4px 8px 4px 16px;
+}
+
+.topBar a {
+  display: inline-flex;
+  text-decoration: none;
+}
+
+.mobileTitle {
+  font-size: 24px;
+  line-height: 1.3;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.tile {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  height: 100%;
+  min-height: 112px;
+  padding: 16px 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  color: var(--text);
+  text-decoration: none;
+}
+
+.tile:hover {
+  border-color: var(--border);
+}
+
+.tileIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.tileTitle {
+  font-size: 16px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Синий баннер «Резюме с ИИ» */
+.aiBanner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px;
+  border-radius: var(--radius-card);
+  background: var(--accent);
+  color: #fff;
+}
+
+.aiTitle {
+  font-size: 17px;
+}
+
+.aiText {
+  margin-top: 2px;
+  color: rgb(255 255 255 / 80%);
+  font-size: 14px;
+}
+
+.aiButton {
+  flex-shrink: 0;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.sectionHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sectionTitle {
+  font-size: 20px;
+}
+
+.allLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--accent);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+/* Карусель свежих вакансий: листается вбок, край следующей карточки виден */
+.carousel {
+  display: flex;
+  gap: 12px;
+  margin: 0 -16px;
+  padding: 0 16px 4px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 0 16px;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.carousel > li {
+  flex: 0 0 min(260px, 78%);
+  scroll-snap-align: start;
+}
+
+.carousel > li > * {
+  height: 100%;
+}
+
+.carouselSkeleton {
+  overflow: hidden;
+}
+
+.freshError {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: var(--bg);
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+/* ================= Desktop — вариант A ================= */
+.container {
+  width: 100%;
+  max-width: 1248px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.hero {
+  padding: 48px 0 40px;
+  border-bottom: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.heroTitle {
+  font-size: 44px;
+  line-height: 1.15;
+}
+
+.heroText {
+  margin-top: 12px;
+  color: var(--text-muted);
+  font-size: 18px;
+}
+
+.searchRow {
+  display: flex;
+  gap: 12px;
+  max-width: 900px;
+  margin-top: 28px;
+}
+
+.searchBar {
+  flex: 1;
+}
+
+.citySelect {
+  width: 230px;
+}
+
+.findButton {
+  min-width: 104px;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+  padding: 0;
+  list-style: none;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.chip svg {
+  color: var(--accent);
+}
+
+.chip:hover {
+  background: #dbe4ff;
+}
+
+.desktop {
+  min-height: calc(100dvh - 64px);
+  padding-bottom: 64px;
+  background: var(--bg-soft);
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 384px;
+  align-items: start;
+  gap: 24px;
+  padding-top: 32px;
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.aiCard {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px;
+  border-radius: 16px;
+  background: var(--accent-soft);
+}
+
+.aiIcon {
+  color: var(--accent);
+}
+
+.aiCardTitle {
+  font-size: 20px;
+}
+
+.aiCardText {
+  color: var(--text-secondary);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.aiCardButton {
+  margin-top: 6px;
+}
